@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestes Config</title>
+<style>
+  * { box-sizing: border-box; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    font-family: sans-serif; color: #fff;
+    background: rgba(10, 14, 20, 0.85); border-radius: 14px; overflow: hidden;
+  }
+  canvas#pad {
+    width: 100%; height: 100%; display: block; touch-action: none;
+  }
+  .hud-top {
+    position: fixed; top: 8px; left: 10px; right: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    pointer-events: none; z-index: 10;
+  }
+  .badge {
+    font-size: 12px; font-weight: bold; color: #00E5FF;
+    background: rgba(0,0,0,0.65); border: 1px solid rgba(0,229,255,0.35);
+    border-radius: 10px; padding: 5px 10px;
+  }
+  .btn {
+    pointer-events: auto; cursor: pointer; font-size: 12px; font-weight: bold;
+    background: rgba(20, 26, 36, 0.92); border: 1px solid rgba(255,255,255,0.28);
+    color: #fff; border-radius: 10px; padding: 6px 11px;
+  }
+  .btn-cyan { border-color: #00E5FF; color: #00E5FF; }
+  .btn-green { border-color: #2ECC71; color: #2ECC71; background: rgba(46,204,113,0.22); }
+  .btn-red { border-color: #FF6B6B; color: #FF6B6B; background: rgba(255,107,107,0.20); }
+  .hud-bottom {
+    position: fixed; bottom: 10px; left: 10px; right: 10px;
+    display: flex; gap: 8px; justify-content: center; z-index: 10;
+  }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(10, 14, 20, 0.96);
+    display: none; flex-direction: column; padding: 10px; z-index: 30;
+  }
+  .overlay-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+  }
+  .overlay-scroll { flex: 1; overflow-y: auto; padding-right: 2px; }
+  input {
+    width: 100%; background: #141922; color: #fff; border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px; padding: 8px 10px; font-size: 13px; outline: none; margin-bottom: 6px;
+  }
+  .type-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .type-pill {
+    padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: bold;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #ccc; cursor: pointer;
+  }
+  .type-pill.active { background: rgba(0,229,255,0.22); border-color: #00E5FF; color: #00E5FF; }
+  .app-list { max-height: 145px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  .app-item {
+    padding: 7px 9px; border-radius: 8px; font-size: 12px;
+    background: rgba(255,255,255,0.07); color: #fff; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .app-item.selected { background: rgba(46,204,113,0.25); border: 1px solid #2ECC71; color: #2ECC71; font-weight: bold; }
+  .card {
+    display: flex; align-items: center; gap: 8px; padding: 8px; margin-bottom: 6px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+  }
+  .mini { width: 44px; height: 44px; background: #0B0F14; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+  }
+  .modal-card {
+    width: 100%; max-width: 270px; background: #1A1F26; border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 14px; padding: 16px; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="pad"></canvas>
+
+<div class="hud-top">
+  <span class="badge" id="screenTitle">✍️ Trace ton dessin</span>
+  <button class="btn btn-cyan" id="toggleListBtn" onclick="openListOverlay()">📋 Modifier (0)</button>
+</div>
+
+<div class="hud-bottom">
+  <button class="btn" onclick="clearPad()">🗑 Effacer</button>
+  <button class="btn btn-green" onclick="openActionOverlay()">⚙️ Action & Enregistrer ➔</button>
+</div>
+
+<div id="actionOverlay" class="overlay">
+  <div class="overlay-header">
+    <span class="badge">⚙️ Action du dessin</span>
+    <button class="btn" onclick="closeOverlays()">✕ Retour au tracé</button>
+  </div>
+  <div class="overlay-scroll">
+    <input type="text" id="gestureName" placeholder="Nom du dessin (ex: Cercle, W, M...)">
+    <div class="type-bar">
+      <span class="type-pill active" data-type="OPEN_APP" onclick="selectActionType('OPEN_APP')">📱 Appli</span>
+      <span class="type-pill" data-type="WEB" onclick="selectActionType('WEB')">🌐 Web</span>
+      <span class="type-pill" data-type="WAZE" onclick="selectActionType('WAZE')">🚗 Waze</span>
+      <span class="type-pill" data-type="SYGIC" onclick="selectActionType('SYGIC')">🧭 Sygic</span>
+      <span class="type-pill" data-type="MAPS" onclick="selectActionType('MAPS')">🗺️ Maps</span>
+      <span class="type-pill" data-type="SCRIPT" onclick="selectActionType('SCRIPT')">📄 HTML</span>
+    </div>
+    <div id="actionFields"></div>
+  </div>
+  <div style="display:flex; gap:8px; margin-top:8px;">
+    <button class="btn btn-green" style="flex:1; padding:10px;" onclick="saveGesture()">💾 Enregistrer le geste</button>
+    <button class="btn" id="cancelEditBtn" style="display:none;" onclick="resetEditor()">Nouveau</button>
+  </div>
+</div>
+
+<div id="listOverlay" class="overlay">
+  <div class="overlay-header">
+    <span class="badge">📋 Vos dessins enregistrés</span>
+    <button class="btn" onclick="closeOverlays()">✕ Fermer</button>
+  </div>
+  <div id="gesturesListContainer" class="overlay-scroll"></div>
+</div>
+
+<div id="deleteModal" class="modal">
+  <div class="modal-card">
+    <div style="font-size:15px; font-weight:bold; margin-bottom:8px;">Supprimer ce dessin ?</div>
+    <div id="deleteTargetName" style="font-size:12px; color:#FFD54F; margin-bottom:14px;"></div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" style="flex:1;" onclick="closeDeleteModal()">Annuler</button>
+      <button class="btn btn-red" style="flex:1;" onclick="confirmDelete()">Supprimer</button>
+    </div>
+  </div>
+</div>
+<script>
+  let points = [];
+  let isDrawing = false;
+  let gesturesMap = {};
+  let editingFileName = null;
+  let editingId = null;
+  let pendingDeleteFile = null;
+  let installedApps = [];
+  let htmlScripts = [];
+  let currentActionType = 'OPEN_APP';
+  let selectedActionData = '';
+
+  const canvas = document.getElementById('pad');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      redraw();
+    }
+  }
+  window.addEventListener('resize', resizeCanvas);
+  setTimeout(resizeCanvas, 80);
+
+  function redraw(strokeColor = '#00E5FF') {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (points.length < 2) return;
+    ctx.strokeStyle = strokeColor;
+    ctx.shadowColor = strokeColor;
+    ctx.shadowBlur = 10;
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    const first = points.at(0);
+    ctx.moveTo(first.x, first.y);
+    for (let i = 1; i < points.length; i++) {
+      const pt = points.at(i);
+      ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const touch = e.touches ? e.touches.at(0) : e;
+    return { x: touch.clientX - rect.left, y: touch.clientY - rect.top, timestamp: Date.now() };
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    if (canvas.width === 0) resizeCanvas();
+    isDrawing = true;
+    points = [getPos(e)];
+    redraw('#00E5FF');
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!isDrawing) return;
+    points.push(getPos(e));
+    redraw('#00E5FF');
+  });
+
+  canvas.addEventListener('pointerup', () => {
+    if (!isDrawing) return;
+    isDrawing = false;
+    redraw('#00E5FF');
+  });
+
+  canvas.addEventListener('pointercancel', () => { isDrawing = false; });
+
+  function clearPad() { points = []; redraw(); }
+
+  function openActionOverlay() {
+    if (points.length < 5) {
+      window.AndroidBridge?.toast("Trace d'abord un dessin sur le pavé");
+      return;
+    }
+    loadCaches();
+    renderActionFields(selectedActionData);
+    document.getElementById('actionOverlay').style.display = 'flex';
+  }
+
+  function openListOverlay() {
+    renderGesturesList();
+    document.getElementById('listOverlay').style.display = 'flex';
+  }
+
+  function closeOverlays() {
+    document.getElementById('actionOverlay').style.display = 'none';
+    document.getElementById('listOverlay').style.display = 'none';
+    setTimeout(resizeCanvas, 50);
+  }
+
+  function loadCaches() {
+    if (!window.AndroidBridge) return;
+    try { installedApps = JSON.parse(window.AndroidBridge.getInstalledAppsJson() || "[]"); } catch (_) {}
+    try { htmlScripts = JSON.parse(window.AndroidBridge.getHtmlScriptsJson() || "[]"); } catch (_) {}
+  }
+
+  function selectActionType(type, prefill = '') {
+    currentActionType = type;
+    selectedActionData = prefill;
+    document.querySelectorAll('.type-pill').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-type') === type);
+    });
+    renderActionFields(prefill);
+  }
+
+  function renderActionFields(prefillData = '') {
+    const box = document.getElementById('actionFields');
+    if (currentActionType === 'OPEN_APP') {
+      if (installedApps.length === 0) loadCaches();
+      box.innerHTML = `
+        <input type="text" id="appSearchInput" placeholder="Rechercher une appli (${installedApps.length})..." oninput="filterAppsList()">
+        <div id="appsListBox" class="app-list"></div>
+      `;
+      filterAppsList();
+    } else if (currentActionType === 'WEB') {
+      box.innerHTML = `<input type="text" id="actionValue" value="${prefillData || 'https://'}" placeholder="https://..." oninput="selectedActionData = this.value">`;
+    } else if (currentActionType === 'SCRIPT') {
+      if (htmlScripts.length === 0) loadCaches();
+      box.innerHTML = `<div id="scriptsListBox" class="app-list"></div>`;
+      const listBox = document.getElementById('scriptsListBox');
+      if (htmlScripts.length === 0) {
+        listBox.innerHTML = `<div style="color:#888; font-size:12px; padding:6px;">Aucun script HTML trouvé.</div>`;
+      } else {
+        htmlScripts.forEach(s => {
+          const div = document.createElement('div');
+          div.className = 'app-item' + (selectedActionData === s ? ' selected' : '');
+          div.textContent = `📄 ${s}`;
+          div.onclick = () => { selectedActionData = s; renderActionFields(s); };
+          listBox.appendChild(div);
+        });
+      }
+    } else {
+      const parts = (prefillData || 'Belgique, , , ').split(',').map(s => s.trim());
+      box.innerHTML = `
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="addrCountry" value="${parts.at(0) || 'Belgique'}" placeholder="Pays" style="flex:1;" oninput="syncAddress()">
+          <input type="text" id="addrCity" value="${parts.at(1) || ''}" placeholder="Ville" style="flex:1.4;" oninput="syncAddress()">
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="addrStreet" value="${parts.at(2) || ''}" placeholder="Rue" style="flex:2;" oninput="syncAddress()">
+          <input type="text" id="addrNum" value="${parts.at(3) || ''}" placeholder="N°" style="flex:0.7;" oninput="syncAddress()">
+        </div>`;
+      syncAddress();
+    }
+  }
+  function filterAppsList() {
+    const q = (document.getElementById('appSearchInput')?.value || '').toLowerCase();
+    const listBox = document.getElementById('appsListBox');
+    if (!listBox) return;
+    listBox.innerHTML = '';
+    const filtered = installedApps.filter(a => a.label.toLowerCase().includes(q));
+    if (filtered.length === 0) {
+      listBox.innerHTML = `<div style="color:#888; font-size:12px; padding:6px;">Aucune application trouvée.</div>`;
+      return;
+    }
+    filtered.forEach(app => {
+      const isSel = selectedActionData === app.packageName;
+      const div = document.createElement('div');
+      div.className = 'app-item' + (isSel ? ' selected' : '');
+      div.innerHTML = `<span>${app.label}</span><span>${isSel ? '✓' : ''}</span>`;
+      div.onclick = () => { selectedActionData = app.packageName; filterAppsList(); };
+      listBox.appendChild(div);
+    });
+  }
+
+  function syncAddress() {
+    const c = document.getElementById('addrCountry')?.value.trim() || '';
+    const v = document.getElementById('addrCity')?.value.trim() || '';
+    const r = document.getElementById('addrStreet')?.value.trim() || '';
+    const n = document.getElementById('addrNum')?.value.trim() || '';
+    selectedActionData = `${c}, ${v}, ${r}, ${n}`;
+  }
+
+  function saveGesture() {
+    const name = document.getElementById('gestureName').value.trim();
+    if (!name) { window.AndroidBridge?.toast("Entre un nom pour le dessin"); return; }
+    if (!selectedActionData) { window.AndroidBridge?.toast("Choisis une action ou une appli"); return; }
+    const ts = editingId || Date.now();
+    const fileName = editingFileName || `Gestures_${ts}.txt`;
+    const payload = JSON.stringify({ id: ts, name, points, actionId: currentActionType, actionData: selectedActionData, fileName });
+    if (window.AndroidBridge?.saveData) {
+      window.AndroidBridge.saveData(fileName, payload);
+      window.AndroidBridge.toast("Geste enregistré !");
+    }
+    gesturesMap[fileName] = JSON.parse(payload);
+    resetEditor();
+    closeOverlays();
+    updateCount();
+  }
+
+  function resetEditor() {
+    editingFileName = null;
+    editingId = null;
+    document.getElementById('gestureName').value = "";
+    document.getElementById('screenTitle').textContent = "✍️ Trace ton dessin";
+    document.getElementById('cancelEditBtn').style.display = "none";
+    clearPad();
+    selectActionType('OPEN_APP', '');
+  }
+
+  function updateCount() {
+    document.getElementById('toggleListBtn').textContent = `📋 Modifier (${Object.keys(gesturesMap).length})`;
+  }
+
+  function renderGesturesList() {
+    const container = document.getElementById('gesturesListContainer');
+    const items = Object.values(gesturesMap).sort((a, b) => b.id - a.id);
+    if (items.length === 0) {
+      container.innerHTML = `<div style="text-align:center; color:#888; padding:30px; font-size:13px;">Aucun dessin enregistré.</div>`;
+      return;
+    }
+    container.innerHTML = "";
+    items.forEach(g => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const miniId = `mini_${g.id}`;
+      card.innerHTML = `
+        <canvas id="${miniId}" class="mini" width="44" height="44"></canvas>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:14px; font-weight:bold; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${g.name}</div>
+          <div style="font-size:11px; color:#00E5FF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${g.actionId} : ${g.actionData}</div>
+        </div>
+        <button class="btn btn-cyan" onclick="startEditGesture('${g.fileName}')">✎</button>
+        <button class="btn btn-red" onclick="askDelete('${g.fileName}', '${g.name.replace(/'/g, "\\'")}')">🗑</button>
+      `;
+      container.appendChild(card);
+      drawMiniature(document.getElementById(miniId), g.points);
+    });
+  }
+
+  function drawMiniature(c, pts) {
+    if (!c || !pts || pts.length < 2) return;
+    const mctx = c.getContext('2d');
+    const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const w = Math.max(maxX - minX, 1), h = Math.max(maxY - minY, 1);
+    const scale = 0.72 * Math.min(c.width / w, c.height / h);
+    const ox = (c.width - w * scale) / 2, oy = (c.height - h * scale) / 2;
+    mctx.strokeStyle = '#00E5FF';
+    mctx.lineWidth = 2.2;
+    mctx.beginPath();
+    const first = pts.at(0);
+    mctx.moveTo(ox + (first.x - minX) * scale, oy + (first.y - minY) * scale);
+    pts.forEach(p => mctx.lineTo(ox + (p.x - minX) * scale, oy + (p.y - minY) * scale));
+    mctx.stroke();
+  }
+
+  function startEditGesture(fileName) {
+    const g = gesturesMap[fileName];
+    if (!g) return;
+    editingFileName = fileName;
+    editingId = g.id;
+    document.getElementById('gestureName').value = g.name;
+    document.getElementById('screenTitle').textContent = `✎ Modif : ${g.name}`;
+    points = JSON.parse(JSON.stringify(g.points || []));
+    document.getElementById('cancelEditBtn').style.display = 'inline-block';
+    selectActionType(g.actionId || 'OPEN_APP', g.actionData || '');
+    closeOverlays();
+  }
+
+  function askDelete(fileName, name) {
+    pendingDeleteFile = fileName;
+    document.getElementById('deleteTargetName').textContent = name;
+    document.getElementById('deleteModal').style.display = 'flex';
+  }
+  function closeDeleteModal() { pendingDeleteFile = null; document.getElementById('deleteModal').style.display = 'none'; }
+  function confirmDelete() {
+    if (!pendingDeleteFile) return;
+    window.AndroidBridge?.deleteSafFile(pendingDeleteFile);
+    delete gesturesMap[pendingDeleteFile];
+    closeDeleteModal();
+    renderGesturesList();
+    updateCount();
+  }
+
+  function loadAllGestures() {
+    if (!window.AndroidBridge?.listSafFiles) return;
+    try {
+      const files = JSON.parse(window.AndroidBridge.listSafFiles("Gestures_") || "[]").filter(f => f.endsWith(".txt"));
+      files.forEach(f => window.AndroidBridge.getDataAsync(f, ""));
+    } catch (_) {}
+  }
+
+  function onAndroidDataChanged(fileName, value) {
+    if (fileName.startsWith("Gestures_") && value) {
+      try {
+        const parsed = JSON.parse(value);
+        parsed.fileName = fileName;
+        gesturesMap[fileName] = parsed;
+        updateCount();
+      } catch (_) {}
+    }
+  }
+
+  loadCaches();
+  selectActionType('OPEN_APP', '');
+  loadAllGestures();
+</script>
+</body>
+</html>

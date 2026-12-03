@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Almanach du Jour</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 12px 14px;
+    border-radius: 22px;
+    background: rgba(12, 16, 22, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #00ffff;
+    border: none;
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .date-title {
+    color: #00ffff;
+    font-size: clamp(12px, 3.6vw, 15px);
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .saint-bar {
+    text-align: center;
+    font-size: clamp(13px, 3.9vw, 16px);
+    font-weight: 800;
+    color: #ffd54f;
+    margin: 4px 0;
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+    margin: 2px 0;
+  }
+
+  .sec-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .proverb-txt {
+    color: #ffffff;
+    font-size: clamp(11px, 3.3vw, 13px);
+    font-style: italic;
+  }
+
+  .quote-txt {
+    color: #00ffff;
+    font-size: clamp(11px, 3.3vw, 13px);
+    font-weight: 500;
+  }
+
+  .joke-txt {
+    color: #d0d7de;
+    font-size: clamp(11px, 3.1vw, 12px);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <button class="nav-btn" id="prevBtn">◀</button>
+      <div class="date-title" id="dateHeader">Aujourd'hui</div>
+      <button class="nav-btn" id="nextBtn">▶</button>
+    </div>
+
+    <div class="saint-bar" id="saintTxt">🌸 ...</div>
+
+    <div class="section">
+      <div class="sec-label">💡 Dicton / Proverbe</div>
+      <div class="proverb-txt" id="proverbTxt">Chargement...</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">✨ Citation</div>
+      <div class="quote-txt" id="quoteTxt"></div>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">😂 Blague du jour</div>
+      <div class="joke-txt" id="jokeTxt"></div>
+    </div>
+  </div>
+
+<script>
+  let currentDate = new Date();
+  let dbCache = null;
+
+  const fullDateFmt = new Intl.DateTimeFormat("fr-BE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  function capitalize(s) {
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+  }
+
+  function loadDb() {
+    if (dbCache !== null) return dbCache;
+    try {
+      if (window.AndroidBridge && typeof window.AndroidBridge.readSafText === "function") {
+        const raw = window.AndroidBridge.readSafText("quotes.txt") || window.AndroidBridge.readSafText("quotes.json");
+        if (raw && raw.trim().startsWith("{")) {
+          dbCache = JSON.parse(raw);
+          return dbCache;
+        }
+      }
+    } catch (e) {}
+    dbCache = {};
+    return dbCache;
+  }
+
+  function render() {
+    document.getElementById("dateHeader").textContent = capitalize(fullDateFmt.format(currentDate));
+    const mm = String(currentDate.getMonth() + 1).padStart(2, "0");
+    const dd = String(currentDate.getDate()).padStart(2, "0");
+    const key = `${mm}-${dd}`;
+
+    const db = loadDb();
+    const entry = db[key];
+    if (!entry) {
+      document.getElementById("saintTxt").textContent = "🌸 quotes.txt absent dans SAF";
+      document.getElementById("proverbTxt").textContent = "Copie quotes.txt dans ton dossier SAF.";
+      document.getElementById("quoteTxt").textContent = "";
+      document.getElementById("jokeTxt").textContent = "";
+      return;
+    }
+
+    document.getElementById("saintTxt").textContent = `🌸 ${entry.saint || ""}`;
+    document.getElementById("proverbTxt").textContent = entry.proverb ? `« ${entry.proverb} »` : "";
+    document.getElementById("quoteTxt").textContent = entry.quote || "";
+    document.getElementById("jokeTxt").textContent = entry.joke || "";
+  }
+
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    currentDate.setDate(currentDate.getDate() - 1);
+    render();
+  });
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    currentDate.setDate(currentDate.getDate() + 1);
+    render();
+  });
+  document.getElementById("dateHeader").addEventListener("click", () => {
+    currentDate = new Date();
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

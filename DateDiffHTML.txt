@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Calculateur de Dates</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 14px 16px;
+    border-radius: 24px;
+    background: rgba(12, 16, 22, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .inputs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .date-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 4px 6px;
+  }
+
+  .date-text {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: clamp(13px, 3.8vw, 16px);
+    font-weight: 600;
+    text-align: center;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .cal-btn {
+    position: relative;
+    font-size: 14px;
+    cursor: pointer;
+    padding-left: 4px;
+    flex-shrink: 0;
+  }
+
+  .cal-picker {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .sep-a {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .labels-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 6px 0;
+  }
+
+  .d1-label {
+    text-align: left;
+    font-size: clamp(12px, 3.3vw, 14px);
+    color: #00ffff;
+    font-weight: 500;
+  }
+
+  .d2-label {
+    text-align: right;
+    font-size: clamp(12px, 3.3vw, 14px);
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+  }
+
+  .err {
+    color: #ff6b6b !important;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .res-main {
+    font-size: clamp(14px, 4vw, 16px);
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .res-sub {
+    font-size: clamp(11px, 3.2vw, 13px);
+    color: rgba(255, 255, 255, 0.72);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="inputs-row">
+      <div class="date-box">
+        <input type="text" id="in1" class="date-text" placeholder="jj/mm/aaaa" maxlength="10">
+        <span class="cal-btn">📅<input type="date" id="pick1" class="cal-picker"></span>
+      </div>
+      <span class="sep-a">à</span>
+      <div class="date-box">
+        <input type="text" id="in2" class="date-text" placeholder="jj/mm/aaaa" maxlength="10">
+        <span class="cal-btn">📅<input type="date" id="pick2" class="cal-picker"></span>
+      </div>
+    </div>
+
+    <div class="labels-zone">
+      <div id="lbl1" class="d1-label"></div>
+      <div id="lbl2" class="d2-label"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="results">
+      <div id="resPeriod" class="res-main">0 jour</div>
+      <div id="resTotal" class="res-sub">Soit un total de : 0 jour</div>
+      <div id="resWeeks" class="res-sub">Ou : 0 jour</div>
+    </div>
+  </div>
+
+<script>
+  const in1 = document.getElementById("in1");
+  const in2 = document.getElementById("in2");
+  const pick1 = document.getElementById("pick1");
+  const pick2 = document.getElementById("pick2");
+  const lbl1 = document.getElementById("lbl1");
+  const lbl2 = document.getElementById("lbl2");
+  const resPeriod = document.getElementById("resPeriod");
+  const resTotal = document.getElementById("resTotal");
+  const resWeeks = document.getElementById("resWeeks");
+
+  const fullDateFmt = new Intl.DateTimeFormat("fr-BE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  function capitalize(s) {
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+  }
+
+  function formatDMY(d) {
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+
+  function formatISO(d) {
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    return `${d.getFullYear()}-${mm}-${dd}`;
+  }
+
+  function parseDMY(str) {
+    const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(str.trim());
+    if (!m) return null;
+    const day = parseInt(m[1], 10);
+    const month = parseInt(m[2], 10) - 1;
+    const year = parseInt(m[3], 10);
+    const d = new Date(year, month, day);
+    if (d.getFullYear() !== year || d.getMonth() !== month || d.getDate() !== day) return null;
+    return d;
+  }
+
+  function computePeriod(dStart, dEnd) {
+    let years = dEnd.getFullYear() - dStart.getFullYear();
+    let months = dEnd.getMonth() - dStart.getMonth();
+    let days = dEnd.getDate() - dStart.getDate();
+
+    if (days < 0) {
+      months -= 1;
+      const prevMonthDays = new Date(dEnd.getFullYear(), dEnd.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+    return { years, months, days };
+  }
+
+  function update() {
+    const d1 = parseDMY(in1.value);
+    const d2 = parseDMY(in2.value);
+
+    if (d1) {
+      lbl1.textContent = capitalize(fullDateFmt.format(d1));
+      lbl1.classList.remove("err");
+    } else {
+      lbl1.textContent = "Date 1 invalide";
+      lbl1.classList.add("err");
+    }
+
+    if (d2) {
+      lbl2.textContent = capitalize(fullDateFmt.format(d2));
+      lbl2.classList.remove("err");
+    } else {
+      lbl2.textContent = "Date 2 invalide";
+      lbl2.classList.add("err");
+    }
+
+    if (!d1 || !d2) {
+      resPeriod.textContent = "-";
+      resTotal.textContent = "";
+      resWeeks.textContent = "";
+      return;
+    }
+
+    const utc1 = Date.UTC(d1.getFullYear(), d1.getMonth(), d1.getDate());
+    const utc2 = Date.UTC(d2.getFullYear(), d2.getMonth(), d2.getDate());
+    const [startDate, endDate] = utc1 <= utc2 ? [d1, d2] : [d2, d1];
+    const totalDays = Math.round(Math.abs(utc2 - utc1) / 86400000);
+
+    const p = computePeriod(startDate, endDate);
+    const pParts = [];
+    if (p.years > 0) pParts.push(`${p.years} an${p.years > 1 ? "s" : ""}`);
+    if (p.months > 0) pParts.push(`${p.months} mois`);
+    if (p.days > 0 || (p.years === 0 && p.months === 0)) {
+      pParts.push(`${p.days} jour${p.days > 1 ? "s" : ""}`);
+    }
+
+    const pWeeks = Math.floor(p.days / 7);
+    const pDays = p.days % 7;
+    const wParts = [];
+    if (p.years > 0) wParts.push(`${p.years} an${p.years > 1 ? "s" : ""}`);
+    if (p.months > 0) wParts.push(`${p.months} mois`);
+    if (pWeeks > 0) wParts.push(`${pWeeks} semaine${pWeeks > 1 ? "s" : ""}`);
+    if (pDays > 0 || (p.years === 0 && p.months === 0 && pWeeks === 0)) {
+      wParts.push(`${pDays} jour${pDays > 1 ? "s" : ""}`);
+    }
+
+    resPeriod.textContent = pParts.join(" ");
+    resTotal.textContent = `Soit un total de : ${totalDays} jour${totalDays > 1 ? "s" : ""}`;
+    resWeeks.textContent = `Ou : ${wParts.join(" ")}`;
+  }
+
+  const today = new Date();
+  in1.value = formatDMY(today);
+  in2.value = formatDMY(today);
+  pick1.value = formatISO(today);
+  pick2.value = formatISO(today);
+
+  in1.addEventListener("input", update);
+  in2.addEventListener("input", update);
+  pick1.addEventListener("change", () => {
+    if (pick1.value) {
+      const [y, m, d] = pick1.value.split("-");
+      in1.value = `${d}/${m}/${y}`;
+      update();
+    }
+  });
+  pick2.addEventListener("change", () => {
+    if (pick2.value) {
+      const [y, m, d] = pick2.value.split("-");
+      in2.value = `${d}/${m}/${y}`;
+      update();
+    }
+  });
+
+  update();
+</script>
+</body>
+</html>

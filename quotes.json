@@ -1,0 +1,2198 @@
+{
+    "01-01":  {
+                  "saint":  "Jour de l\u0027An",
+                  "proverb":  "Janvier frileux, été heureux.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "01-02":  {
+                  "saint":  "St Basile",
+                  "proverb":  "Beaux jours de janvier trompent l\u0027homme en février.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "01-03":  {
+                  "saint":  "Ste Geneviève",
+                  "proverb":  "Neige de janvier vaut fumier.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "01-04":  {
+                  "saint":  "St Odilon",
+                  "proverb":  "À la Saint-Vincent, l\u0027hiver s\u0027en va ou reprend.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "01-05":  {
+                  "saint":  "St Édouard",
+                  "proverb":  "Gelée en janvier, blé au grenier.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "01-06":  {
+                  "saint":  "Épiphanie (St Mélaine)",
+                  "proverb":  "Janvier frileux, été heureux.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "01-07":  {
+                  "saint":  "St Raymond",
+                  "proverb":  "Beaux jours de janvier trompent l\u0027homme en février.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "01-08":  {
+                  "saint":  "St Lucien",
+                  "proverb":  "Neige de janvier vaut fumier.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "01-09":  {
+                  "saint":  "Ste Alix",
+                  "proverb":  "À la Saint-Vincent, l\u0027hiver s\u0027en va ou reprend.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "01-10":  {
+                  "saint":  "St Guillaume",
+                  "proverb":  "Gelée en janvier, blé au grenier.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "01-11":  {
+                  "saint":  "St Paulin",
+                  "proverb":  "Janvier frileux, été heureux.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "01-12":  {
+                  "saint":  "Ste Tatiana",
+                  "proverb":  "Beaux jours de janvier trompent l\u0027homme en février.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "01-13":  {
+                  "saint":  "Ste Yvette",
+                  "proverb":  "Neige de janvier vaut fumier.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "01-14":  {
+                  "saint":  "Ste Nina",
+                  "proverb":  "À la Saint-Vincent, l\u0027hiver s\u0027en va ou reprend.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "01-15":  {
+                  "saint":  "St Rémi",
+                  "proverb":  "Gelée en janvier, blé au grenier.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "01-16":  {
+                  "saint":  "St Marcel",
+                  "proverb":  "Janvier frileux, été heureux.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "01-17":  {
+                  "saint":  "Ste Roseline",
+                  "proverb":  "Beaux jours de janvier trompent l\u0027homme en février.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "01-18":  {
+                  "saint":  "Ste Prisca",
+                  "proverb":  "Neige de janvier vaut fumier.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "01-19":  {
+                  "saint":  "St Marius",
+                  "proverb":  "À la Saint-Vincent, l\u0027hiver s\u0027en va ou reprend.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "01-20":  {
+                  "saint":  "St Sébastien",
+                  "proverb":  "Gelée en janvier, blé au grenier.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "01-21":  {
+                  "saint":  "Ste Agnès",
+                  "proverb":  "Janvier frileux, été heureux.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "01-22":  {
+                  "saint":  "St Vincent",
+                  "proverb":  "Beaux jours de janvier trompent l\u0027homme en février.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "01-23":  {
+                  "saint":  "St Barnard",
+                  "proverb":  "Neige de janvier vaut fumier.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "01-24":  {
+                  "saint":  "St François de Sales",
+                  "proverb":  "À la Saint-Vincent, l\u0027hiver s\u0027en va ou reprend.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "01-25":  {
+                  "saint":  "Conversion de St Paul",
+                  "proverb":  "Gelée en janvier, blé au grenier.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "01-26":  {
+                  "saint":  "Ste Paule",
+                  "proverb":  "Janvier frileux, été heureux.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "01-27":  {
+                  "saint":  "Ste Angèle",
+                  "proverb":  "Beaux jours de janvier trompent l\u0027homme en février.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "01-28":  {
+                  "saint":  "St Thomas d\u0027Aquin",
+                  "proverb":  "Neige de janvier vaut fumier.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "01-29":  {
+                  "saint":  "St Gildas",
+                  "proverb":  "À la Saint-Vincent, l\u0027hiver s\u0027en va ou reprend.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "01-30":  {
+                  "saint":  "Ste Martine",
+                  "proverb":  "Gelée en janvier, blé au grenier.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "01-31":  {
+                  "saint":  "Ste Marcelle",
+                  "proverb":  "Janvier frileux, été heureux.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "02-01":  {
+                  "saint":  "Ste Ella",
+                  "proverb":  "À la Chandeleur, l\u0027hiver se meurt ou prend vigueur.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "02-02":  {
+                  "saint":  "Présentation (Chandeleur)",
+                  "proverb":  "Pluie de février vaut du fumier.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "02-03":  {
+                  "saint":  "St Blaise",
+                  "proverb":  "Février trop doux, printemps en courroux.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "02-04":  {
+                  "saint":  "Ste Véronique",
+                  "proverb":  "Neige en février vaut du blé au grenier.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "02-05":  {
+                  "saint":  "Ste Agathe",
+                  "proverb":  "Février le court est le pire de tous.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "02-06":  {
+                  "saint":  "St Gaston",
+                  "proverb":  "À la Chandeleur, l\u0027hiver se meurt ou prend vigueur.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "02-07":  {
+                  "saint":  "Ste Eugénie",
+                  "proverb":  "Pluie de février vaut du fumier.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "02-08":  {
+                  "saint":  "Ste Jacqueline",
+                  "proverb":  "Février trop doux, printemps en courroux.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "02-09":  {
+                  "saint":  "Ste Apolline",
+                  "proverb":  "Neige en février vaut du blé au grenier.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "02-10":  {
+                  "saint":  "St Arnaud",
+                  "proverb":  "Février le court est le pire de tous.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "02-11":  {
+                  "saint":  "N.-D. de Lourdes",
+                  "proverb":  "À la Chandeleur, l\u0027hiver se meurt ou prend vigueur.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "02-12":  {
+                  "saint":  "St Félix",
+                  "proverb":  "Pluie de février vaut du fumier.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "02-13":  {
+                  "saint":  "Ste Béatrice",
+                  "proverb":  "Février trop doux, printemps en courroux.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "02-14":  {
+                  "saint":  "St Valentin",
+                  "proverb":  "Neige en février vaut du blé au grenier.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "02-15":  {
+                  "saint":  "St Claude",
+                  "proverb":  "Février le court est le pire de tous.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "02-16":  {
+                  "saint":  "Ste Julienne",
+                  "proverb":  "À la Chandeleur, l\u0027hiver se meurt ou prend vigueur.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "02-17":  {
+                  "saint":  "St Alexis",
+                  "proverb":  "Pluie de février vaut du fumier.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "02-18":  {
+                  "saint":  "Ste Bernadette",
+                  "proverb":  "Février trop doux, printemps en courroux.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "02-19":  {
+                  "saint":  "St Gabin",
+                  "proverb":  "Neige en février vaut du blé au grenier.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "02-20":  {
+                  "saint":  "Ste Aimée",
+                  "proverb":  "Février le court est le pire de tous.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "02-21":  {
+                  "saint":  "St Pierre Damien",
+                  "proverb":  "À la Chandeleur, l\u0027hiver se meurt ou prend vigueur.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "02-22":  {
+                  "saint":  "Ste Isabelle",
+                  "proverb":  "Pluie de février vaut du fumier.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "02-23":  {
+                  "saint":  "St Lazare",
+                  "proverb":  "Février trop doux, printemps en courroux.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "02-24":  {
+                  "saint":  "St Modeste",
+                  "proverb":  "Neige en février vaut du blé au grenier.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "02-25":  {
+                  "saint":  "St Roméo",
+                  "proverb":  "Février le court est le pire de tous.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "02-26":  {
+                  "saint":  "St Nestor",
+                  "proverb":  "À la Chandeleur, l\u0027hiver se meurt ou prend vigueur.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "02-27":  {
+                  "saint":  "Ste Honorine",
+                  "proverb":  "Pluie de février vaut du fumier.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "02-28":  {
+                  "saint":  "St Romain",
+                  "proverb":  "Février trop doux, printemps en courroux.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "02-29":  {
+                  "saint":  "St Auguste",
+                  "proverb":  "Année bissextile : un jour bonus pour profiter de la vie !",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "03-01":  {
+                  "saint":  "St Aubin",
+                  "proverb":  "Mars venteux, verger pommeux.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "03-02":  {
+                  "saint":  "St Charles le Bon",
+                  "proverb":  "Quand mars entre comme un mouton, il sort comme un lion.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "03-03":  {
+                  "saint":  "St Guénolé",
+                  "proverb":  "Taille tôt, taille tard, rien ne vaut la taille de mars.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "03-04":  {
+                  "saint":  "St Casimir",
+                  "proverb":  "Pluie de mars ne profite pas.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "03-05":  {
+                  "saint":  "Ste Olive",
+                  "proverb":  "Halte de mars vaut un trésor.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "03-06":  {
+                  "saint":  "Ste Colette",
+                  "proverb":  "Mars venteux, verger pommeux.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "03-07":  {
+                  "saint":  "Ste Félicité",
+                  "proverb":  "Quand mars entre comme un mouton, il sort comme un lion.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "03-08":  {
+                  "saint":  "St Jean de Dieu",
+                  "proverb":  "Taille tôt, taille tard, rien ne vaut la taille de mars.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "03-09":  {
+                  "saint":  "Ste Françoise",
+                  "proverb":  "Pluie de mars ne profite pas.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "03-10":  {
+                  "saint":  "St Vivien",
+                  "proverb":  "Halte de mars vaut un trésor.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "03-11":  {
+                  "saint":  "Ste Rosine",
+                  "proverb":  "Mars venteux, verger pommeux.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "03-12":  {
+                  "saint":  "Ste Justine",
+                  "proverb":  "Quand mars entre comme un mouton, il sort comme un lion.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "03-13":  {
+                  "saint":  "St Rodrigue",
+                  "proverb":  "Taille tôt, taille tard, rien ne vaut la taille de mars.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "03-14":  {
+                  "saint":  "Ste Mathilde",
+                  "proverb":  "Pluie de mars ne profite pas.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "03-15":  {
+                  "saint":  "Ste Louise",
+                  "proverb":  "Halte de mars vaut un trésor.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "03-16":  {
+                  "saint":  "Ste Bénédicte",
+                  "proverb":  "Mars venteux, verger pommeux.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "03-17":  {
+                  "saint":  "St Patrice",
+                  "proverb":  "Quand mars entre comme un mouton, il sort comme un lion.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "03-18":  {
+                  "saint":  "St Cyrille",
+                  "proverb":  "Taille tôt, taille tard, rien ne vaut la taille de mars.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "03-19":  {
+                  "saint":  "St Joseph",
+                  "proverb":  "Pluie de mars ne profite pas.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "03-20":  {
+                  "saint":  "St Herbert",
+                  "proverb":  "Halte de mars vaut un trésor.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "03-21":  {
+                  "saint":  "Ste Clémence",
+                  "proverb":  "Mars venteux, verger pommeux.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "03-22":  {
+                  "saint":  "Ste Léa",
+                  "proverb":  "Quand mars entre comme un mouton, il sort comme un lion.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "03-23":  {
+                  "saint":  "St Victorien",
+                  "proverb":  "Taille tôt, taille tard, rien ne vaut la taille de mars.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "03-24":  {
+                  "saint":  "Ste Catherine de Suède",
+                  "proverb":  "Pluie de mars ne profite pas.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "03-25":  {
+                  "saint":  "Annonciation",
+                  "proverb":  "Halte de mars vaut un trésor.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "03-26":  {
+                  "saint":  "Ste Larissa",
+                  "proverb":  "Mars venteux, verger pommeux.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "03-27":  {
+                  "saint":  "St Habib",
+                  "proverb":  "Quand mars entre comme un mouton, il sort comme un lion.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "03-28":  {
+                  "saint":  "St Gontran",
+                  "proverb":  "Taille tôt, taille tard, rien ne vaut la taille de mars.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "03-29":  {
+                  "saint":  "Ste Gwladys",
+                  "proverb":  "Pluie de mars ne profite pas.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "03-30":  {
+                  "saint":  "St Amédée",
+                  "proverb":  "Halte de mars vaut un trésor.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "03-31":  {
+                  "saint":  "St Benjamin",
+                  "proverb":  "Mars venteux, verger pommeux.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "04-01":  {
+                  "saint":  "St Hugues",
+                  "proverb":  "Avril pluvieux, mai joyeux.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "04-02":  {
+                  "saint":  "Ste Sandrine",
+                  "proverb":  "Bourgeon d\u0027avril met le vin au baril.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "04-03":  {
+                  "saint":  "St Richard",
+                  "proverb":  "Gelée d\u0027avril ruine le vigneron.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "04-04":  {
+                  "saint":  "St Isidore",
+                  "proverb":  "S\u0027il tonne en avril, apprête ton baril.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "04-05":  {
+                  "saint":  "Ste Irène",
+                  "proverb":  "En avril, ne te découvre pas d\u0027un fil.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "04-06":  {
+                  "saint":  "St Marcellin",
+                  "proverb":  "Avril pluvieux, mai joyeux.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "04-07":  {
+                  "saint":  "St Jean-Baptiste de la Salle",
+                  "proverb":  "Bourgeon d\u0027avril met le vin au baril.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "04-08":  {
+                  "saint":  "Ste Julie",
+                  "proverb":  "Gelée d\u0027avril ruine le vigneron.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "04-09":  {
+                  "saint":  "St Gautier",
+                  "proverb":  "S\u0027il tonne en avril, apprête ton baril.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "04-10":  {
+                  "saint":  "St Fulbert",
+                  "proverb":  "En avril, ne te découvre pas d\u0027un fil.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "04-11":  {
+                  "saint":  "St Stanislas",
+                  "proverb":  "Avril pluvieux, mai joyeux.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "04-12":  {
+                  "saint":  "St Jules",
+                  "proverb":  "Bourgeon d\u0027avril met le vin au baril.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "04-13":  {
+                  "saint":  "Ste Ida",
+                  "proverb":  "Gelée d\u0027avril ruine le vigneron.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "04-14":  {
+                  "saint":  "St Maxime",
+                  "proverb":  "S\u0027il tonne en avril, apprête ton baril.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "04-15":  {
+                  "saint":  "St Paterne",
+                  "proverb":  "En avril, ne te découvre pas d\u0027un fil.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "04-16":  {
+                  "saint":  "St Benoît-Joseph",
+                  "proverb":  "Avril pluvieux, mai joyeux.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "04-17":  {
+                  "saint":  "St Anicet",
+                  "proverb":  "Bourgeon d\u0027avril met le vin au baril.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "04-18":  {
+                  "saint":  "St Parfait",
+                  "proverb":  "Gelée d\u0027avril ruine le vigneron.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "04-19":  {
+                  "saint":  "Ste Emma",
+                  "proverb":  "S\u0027il tonne en avril, apprête ton baril.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "04-20":  {
+                  "saint":  "Ste Odette",
+                  "proverb":  "En avril, ne te découvre pas d\u0027un fil.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "04-21":  {
+                  "saint":  "St Anselme",
+                  "proverb":  "Avril pluvieux, mai joyeux.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "04-22":  {
+                  "saint":  "St Alexandre",
+                  "proverb":  "Bourgeon d\u0027avril met le vin au baril.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "04-23":  {
+                  "saint":  "St Georges",
+                  "proverb":  "Gelée d\u0027avril ruine le vigneron.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "04-24":  {
+                  "saint":  "St Fidèle",
+                  "proverb":  "S\u0027il tonne en avril, apprête ton baril.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "04-25":  {
+                  "saint":  "St Marc",
+                  "proverb":  "En avril, ne te découvre pas d\u0027un fil.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "04-26":  {
+                  "saint":  "Ste Alida",
+                  "proverb":  "Avril pluvieux, mai joyeux.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "04-27":  {
+                  "saint":  "Ste Zita",
+                  "proverb":  "Bourgeon d\u0027avril met le vin au baril.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "04-28":  {
+                  "saint":  "Ste Valérie",
+                  "proverb":  "Gelée d\u0027avril ruine le vigneron.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "04-29":  {
+                  "saint":  "Ste Catherine de Sienne",
+                  "proverb":  "S\u0027il tonne en avril, apprête ton baril.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "04-30":  {
+                  "saint":  "St Robert",
+                  "proverb":  "En avril, ne te découvre pas d\u0027un fil.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "05-01":  {
+                  "saint":  "Fête du Travail (St Jérémie)",
+                  "proverb":  "Brouillard de mai, chaleur de juin, amènent la moisson à point.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "05-02":  {
+                  "saint":  "St Boris",
+                  "proverb":  "S\u0027il pleut à la Saint-Médard, il pleut quarante jours plus tard.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "05-03":  {
+                  "saint":  "St Philippe \u0026 St Jacques",
+                  "proverb":  "Mai frais et venteux fait l\u0027an plantureux.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "05-04":  {
+                  "saint":  "St Sylvain",
+                  "proverb":  "Rosée de mai fait tout beau ou tout laid.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "05-05":  {
+                  "saint":  "Ste Judith",
+                  "proverb":  "En mai, fais ce qu\u0027il te plaît.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "05-06":  {
+                  "saint":  "Ste Prudence",
+                  "proverb":  "Brouillard de mai, chaleur de juin, amènent la moisson à point.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "05-07":  {
+                  "saint":  "Ste Gisèle",
+                  "proverb":  "S\u0027il pleut à la Saint-Médard, il pleut quarante jours plus tard.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "05-08":  {
+                  "saint":  "Victoire 1945 (St Désiré)",
+                  "proverb":  "Mai frais et venteux fait l\u0027an plantureux.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "05-09":  {
+                  "saint":  "Ste Pacôme",
+                  "proverb":  "Rosée de mai fait tout beau ou tout laid.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "05-10":  {
+                  "saint":  "Ste Solange",
+                  "proverb":  "En mai, fais ce qu\u0027il te plaît.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "05-11":  {
+                  "saint":  "Ste Estelle",
+                  "proverb":  "Brouillard de mai, chaleur de juin, amènent la moisson à point.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "05-12":  {
+                  "saint":  "St Achille",
+                  "proverb":  "S\u0027il pleut à la Saint-Médard, il pleut quarante jours plus tard.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "05-13":  {
+                  "saint":  "Ste Rolande",
+                  "proverb":  "Mai frais et venteux fait l\u0027an plantureux.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "05-14":  {
+                  "saint":  "St Matthias",
+                  "proverb":  "Rosée de mai fait tout beau ou tout laid.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "05-15":  {
+                  "saint":  "Ste Denise",
+                  "proverb":  "En mai, fais ce qu\u0027il te plaît.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "05-16":  {
+                  "saint":  "St Honoré",
+                  "proverb":  "Brouillard de mai, chaleur de juin, amènent la moisson à point.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "05-17":  {
+                  "saint":  "St Pascal",
+                  "proverb":  "S\u0027il pleut à la Saint-Médard, il pleut quarante jours plus tard.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "05-18":  {
+                  "saint":  "St Éric",
+                  "proverb":  "Mai frais et venteux fait l\u0027an plantureux.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "05-19":  {
+                  "saint":  "St Yves",
+                  "proverb":  "Rosée de mai fait tout beau ou tout laid.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "05-20":  {
+                  "saint":  "St Bernardin",
+                  "proverb":  "En mai, fais ce qu\u0027il te plaît.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "05-21":  {
+                  "saint":  "St Constantin",
+                  "proverb":  "Brouillard de mai, chaleur de juin, amènent la moisson à point.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "05-22":  {
+                  "saint":  "St Émile",
+                  "proverb":  "S\u0027il pleut à la Saint-Médard, il pleut quarante jours plus tard.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "05-23":  {
+                  "saint":  "St Didier",
+                  "proverb":  "Mai frais et venteux fait l\u0027an plantureux.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "05-24":  {
+                  "saint":  "St Donatien",
+                  "proverb":  "Rosée de mai fait tout beau ou tout laid.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "05-25":  {
+                  "saint":  "Ste Sophie",
+                  "proverb":  "En mai, fais ce qu\u0027il te plaît.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "05-26":  {
+                  "saint":  "St Bérenger",
+                  "proverb":  "Brouillard de mai, chaleur de juin, amènent la moisson à point.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "05-27":  {
+                  "saint":  "St Augustin",
+                  "proverb":  "S\u0027il pleut à la Saint-Médard, il pleut quarante jours plus tard.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "05-28":  {
+                  "saint":  "St Germain",
+                  "proverb":  "Mai frais et venteux fait l\u0027an plantureux.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "05-29":  {
+                  "saint":  "St Aymar",
+                  "proverb":  "Rosée de mai fait tout beau ou tout laid.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "05-30":  {
+                  "saint":  "St Ferdinand",
+                  "proverb":  "En mai, fais ce qu\u0027il te plaît.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "05-31":  {
+                  "saint":  "Visitation (Ste Perrine)",
+                  "proverb":  "Brouillard de mai, chaleur de juin, amènent la moisson à point.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "06-01":  {
+                  "saint":  "St Justin",
+                  "proverb":  "Pluie de juin n\u0027est que rosée.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "06-02":  {
+                  "saint":  "Ste Blandine",
+                  "proverb":  "À la Saint-Jean, les jours décroissent d\u0027un pas de géant.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "06-03":  {
+                  "saint":  "St Kévin",
+                  "proverb":  "Foin mouillé en juin vaut moins qu\u0027un brin.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "06-04":  {
+                  "saint":  "Ste Clotilde",
+                  "proverb":  "Beau temps en juin, abondance de grain.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "06-05":  {
+                  "saint":  "St Igor",
+                  "proverb":  "Juillet ensoleillé remplit cave et grenier.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "06-06":  {
+                  "saint":  "St Norbert",
+                  "proverb":  "Pluie de juin n\u0027est que rosée.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "06-07":  {
+                  "saint":  "St Gilbert",
+                  "proverb":  "À la Saint-Jean, les jours décroissent d\u0027un pas de géant.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "06-08":  {
+                  "saint":  "St Médard",
+                  "proverb":  "Foin mouillé en juin vaut moins qu\u0027un brin.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "06-09":  {
+                  "saint":  "Ste Diane",
+                  "proverb":  "Beau temps en juin, abondance de grain.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "06-10":  {
+                  "saint":  "St Landry",
+                  "proverb":  "Juillet ensoleillé remplit cave et grenier.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "06-11":  {
+                  "saint":  "St Barnabé",
+                  "proverb":  "Pluie de juin n\u0027est que rosée.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "06-12":  {
+                  "saint":  "St Guy",
+                  "proverb":  "À la Saint-Jean, les jours décroissent d\u0027un pas de géant.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "06-13":  {
+                  "saint":  "St Antoine de Padoue",
+                  "proverb":  "Foin mouillé en juin vaut moins qu\u0027un brin.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "06-14":  {
+                  "saint":  "St Élisée",
+                  "proverb":  "Beau temps en juin, abondance de grain.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "06-15":  {
+                  "saint":  "Ste Germaine",
+                  "proverb":  "Juillet ensoleillé remplit cave et grenier.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "06-16":  {
+                  "saint":  "St Jean-François Régis",
+                  "proverb":  "Pluie de juin n\u0027est que rosée.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "06-17":  {
+                  "saint":  "St Hervé",
+                  "proverb":  "À la Saint-Jean, les jours décroissent d\u0027un pas de géant.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "06-18":  {
+                  "saint":  "St Léonce",
+                  "proverb":  "Foin mouillé en juin vaut moins qu\u0027un brin.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "06-19":  {
+                  "saint":  "St Romuald",
+                  "proverb":  "Beau temps en juin, abondance de grain.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "06-20":  {
+                  "saint":  "St Silvère",
+                  "proverb":  "Juillet ensoleillé remplit cave et grenier.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "06-21":  {
+                  "saint":  "Été (St Rodolphe)",
+                  "proverb":  "Pluie de juin n\u0027est que rosée.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "06-22":  {
+                  "saint":  "St Alban",
+                  "proverb":  "À la Saint-Jean, les jours décroissent d\u0027un pas de géant.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "06-23":  {
+                  "saint":  "Ste Audrey",
+                  "proverb":  "Foin mouillé en juin vaut moins qu\u0027un brin.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "06-24":  {
+                  "saint":  "St Jean-Baptiste",
+                  "proverb":  "Beau temps en juin, abondance de grain.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "06-25":  {
+                  "saint":  "St Prosper",
+                  "proverb":  "Juillet ensoleillé remplit cave et grenier.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "06-26":  {
+                  "saint":  "St Anthelme",
+                  "proverb":  "Pluie de juin n\u0027est que rosée.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "06-27":  {
+                  "saint":  "St Fernand",
+                  "proverb":  "À la Saint-Jean, les jours décroissent d\u0027un pas de géant.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "06-28":  {
+                  "saint":  "St Irénée",
+                  "proverb":  "Foin mouillé en juin vaut moins qu\u0027un brin.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "06-29":  {
+                  "saint":  "St Pierre \u0026 St Paul",
+                  "proverb":  "Beau temps en juin, abondance de grain.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "06-30":  {
+                  "saint":  "St Martial",
+                  "proverb":  "Juillet ensoleillé remplit cave et grenier.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "07-01":  {
+                  "saint":  "St Thierry",
+                  "proverb":  "Chaleur de juillet promet bon vin.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "07-02":  {
+                  "saint":  "St Martinien",
+                  "proverb":  "Pluie de juillet, eau en panier.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "07-03":  {
+                  "saint":  "St Thomas",
+                  "proverb":  "À la Sainte-Madeleine, la noisette est pleine.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "07-04":  {
+                  "saint":  "St Florent",
+                  "proverb":  "En juillet, jusqu\u0027au dernier, mets ton blé dans le grenier.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "07-05":  {
+                  "saint":  "St Antoine-Marie",
+                  "proverb":  "Juillet sans orage, famine au village.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "07-06":  {
+                  "saint":  "Ste Mariette",
+                  "proverb":  "Chaleur de juillet promet bon vin.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "07-07":  {
+                  "saint":  "St Raoul",
+                  "proverb":  "Pluie de juillet, eau en panier.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "07-08":  {
+                  "saint":  "St Thibault",
+                  "proverb":  "À la Sainte-Madeleine, la noisette est pleine.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "07-09":  {
+                  "saint":  "Ste Amandine",
+                  "proverb":  "En juillet, jusqu\u0027au dernier, mets ton blé dans le grenier.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "07-10":  {
+                  "saint":  "St Ulrich",
+                  "proverb":  "Juillet sans orage, famine au village.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "07-11":  {
+                  "saint":  "St Benoît",
+                  "proverb":  "Chaleur de juillet promet bon vin.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "07-12":  {
+                  "saint":  "St Olivier",
+                  "proverb":  "Pluie de juillet, eau en panier.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "07-13":  {
+                  "saint":  "St Henri \u0026 St Joël",
+                  "proverb":  "À la Sainte-Madeleine, la noisette est pleine.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "07-14":  {
+                  "saint":  "Fête Nationale (St Camille)",
+                  "proverb":  "En juillet, jusqu\u0027au dernier, mets ton blé dans le grenier.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "07-15":  {
+                  "saint":  "St Donald",
+                  "proverb":  "Juillet sans orage, famine au village.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "07-16":  {
+                  "saint":  "N.-D. du Mont-Carmel",
+                  "proverb":  "Chaleur de juillet promet bon vin.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "07-17":  {
+                  "saint":  "Ste Charlotte",
+                  "proverb":  "Pluie de juillet, eau en panier.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "07-18":  {
+                  "saint":  "St Frédéric",
+                  "proverb":  "À la Sainte-Madeleine, la noisette est pleine.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "07-19":  {
+                  "saint":  "St Arsène",
+                  "proverb":  "En juillet, jusqu\u0027au dernier, mets ton blé dans le grenier.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "07-20":  {
+                  "saint":  "Ste Marina",
+                  "proverb":  "Juillet sans orage, famine au village.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "07-21":  {
+                  "saint":  "Fête Nationale Belge (St Victor)",
+                  "proverb":  "Chaleur de juillet promet bon vin.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "07-22":  {
+                  "saint":  "Ste Marie-Madeleine",
+                  "proverb":  "Pluie de juillet, eau en panier.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "07-23":  {
+                  "saint":  "Ste Brigitte",
+                  "proverb":  "À la Sainte-Madeleine, la noisette est pleine.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "07-24":  {
+                  "saint":  "Ste Christine",
+                  "proverb":  "En juillet, jusqu\u0027au dernier, mets ton blé dans le grenier.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "07-25":  {
+                  "saint":  "St Jacques",
+                  "proverb":  "Juillet sans orage, famine au village.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "07-26":  {
+                  "saint":  "Ste Anne \u0026 St Joachim",
+                  "proverb":  "Chaleur de juillet promet bon vin.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "07-27":  {
+                  "saint":  "Ste Nathalie",
+                  "proverb":  "Pluie de juillet, eau en panier.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "07-28":  {
+                  "saint":  "St Samson",
+                  "proverb":  "À la Sainte-Madeleine, la noisette est pleine.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "07-29":  {
+                  "saint":  "Ste Marthe",
+                  "proverb":  "En juillet, jusqu\u0027au dernier, mets ton blé dans le grenier.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "07-30":  {
+                  "saint":  "Ste Juliette",
+                  "proverb":  "Juillet sans orage, famine au village.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "07-31":  {
+                  "saint":  "St Ignace de Loyola",
+                  "proverb":  "Chaleur de juillet promet bon vin.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "08-01":  {
+                  "saint":  "St Alphonse",
+                  "proverb":  "Tonnerre en août, abondance de grappes et de moût.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "08-02":  {
+                  "saint":  "St Julien Eymard",
+                  "proverb":  "Chaleur d\u0027août fait le bon vin.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "08-03":  {
+                  "saint":  "Ste Lydie",
+                  "proverb":  "Août mûrit les fruits et septembre les cueille.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "08-04":  {
+                  "saint":  "St Jean-Marie Vianney",
+                  "proverb":  "Quand il pleut en août, il pleut miel et bon moût.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "08-05":  {
+                  "saint":  "St Abel",
+                  "proverb":  "À la mi-août, l\u0027hiver se noue.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "08-06":  {
+                  "saint":  "Transfiguration",
+                  "proverb":  "Tonnerre en août, abondance de grappes et de moût.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "08-07":  {
+                  "saint":  "St Gaétan",
+                  "proverb":  "Chaleur d\u0027août fait le bon vin.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "08-08":  {
+                  "saint":  "St Dominique",
+                  "proverb":  "Août mûrit les fruits et septembre les cueille.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "08-09":  {
+                  "saint":  "St Amour",
+                  "proverb":  "Quand il pleut en août, il pleut miel et bon moût.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "08-10":  {
+                  "saint":  "St Laurent",
+                  "proverb":  "À la mi-août, l\u0027hiver se noue.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "08-11":  {
+                  "saint":  "Ste Claire",
+                  "proverb":  "Tonnerre en août, abondance de grappes et de moût.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "08-12":  {
+                  "saint":  "Ste Clarisse",
+                  "proverb":  "Chaleur d\u0027août fait le bon vin.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "08-13":  {
+                  "saint":  "St Hippolyte",
+                  "proverb":  "Août mûrit les fruits et septembre les cueille.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "08-14":  {
+                  "saint":  "St Évrard",
+                  "proverb":  "Quand il pleut en août, il pleut miel et bon moût.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "08-15":  {
+                  "saint":  "Assomption (Ste Marie)",
+                  "proverb":  "À la mi-août, l\u0027hiver se noue.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "08-16":  {
+                  "saint":  "St Armel",
+                  "proverb":  "Tonnerre en août, abondance de grappes et de moût.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "08-17":  {
+                  "saint":  "St Hyacinthe",
+                  "proverb":  "Chaleur d\u0027août fait le bon vin.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "08-18":  {
+                  "saint":  "Ste Hélène",
+                  "proverb":  "Août mûrit les fruits et septembre les cueille.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "08-19":  {
+                  "saint":  "St Jean Eudes",
+                  "proverb":  "Quand il pleut en août, il pleut miel et bon moût.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "08-20":  {
+                  "saint":  "St Bernard",
+                  "proverb":  "À la mi-août, l\u0027hiver se noue.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "08-21":  {
+                  "saint":  "St Christophe",
+                  "proverb":  "Tonnerre en août, abondance de grappes et de moût.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "08-22":  {
+                  "saint":  "St Fabrice",
+                  "proverb":  "Chaleur d\u0027août fait le bon vin.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "08-23":  {
+                  "saint":  "Ste Rose de Lima",
+                  "proverb":  "Août mûrit les fruits et septembre les cueille.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "08-24":  {
+                  "saint":  "St Barthélemy",
+                  "proverb":  "Quand il pleut en août, il pleut miel et bon moût.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "08-25":  {
+                  "saint":  "St Louis",
+                  "proverb":  "À la mi-août, l\u0027hiver se noue.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "08-26":  {
+                  "saint":  "Ste Natacha",
+                  "proverb":  "Tonnerre en août, abondance de grappes et de moût.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "08-27":  {
+                  "saint":  "Ste Monique",
+                  "proverb":  "Chaleur d\u0027août fait le bon vin.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "08-28":  {
+                  "saint":  "St Augustin",
+                  "proverb":  "Août mûrit les fruits et septembre les cueille.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "08-29":  {
+                  "saint":  "Ste Sabine",
+                  "proverb":  "Quand il pleut en août, il pleut miel et bon moût.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "08-30":  {
+                  "saint":  "St Fiacre",
+                  "proverb":  "À la mi-août, l\u0027hiver se noue.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "08-31":  {
+                  "saint":  "St Aristide",
+                  "proverb":  "Tonnerre en août, abondance de grappes et de moût.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "09-01":  {
+                  "saint":  "St Gilles",
+                  "proverb":  "Beau septembre, octobre pluvieux.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "09-02":  {
+                  "saint":  "Ste Ingrid",
+                  "proverb":  "Septembre humide, pas de liquide.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "09-03":  {
+                  "saint":  "St Grégoire",
+                  "proverb":  "À la Saint-Michel, la chaleur remonte au ciel.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "09-04":  {
+                  "saint":  "Ste Rosalie",
+                  "proverb":  "Pluie de septembre est bonne à la vigne et aux semailles.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "09-05":  {
+                  "saint":  "Ste Raïssa",
+                  "proverb":  "En septembre, si tu es prudent, achète grains et vêtements.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "09-06":  {
+                  "saint":  "St Bertrand",
+                  "proverb":  "Beau septembre, octobre pluvieux.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "09-07":  {
+                  "saint":  "Ste Reine",
+                  "proverb":  "Septembre humide, pas de liquide.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "09-08":  {
+                  "saint":  "Nativité de N.-D.",
+                  "proverb":  "À la Saint-Michel, la chaleur remonte au ciel.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "09-09":  {
+                  "saint":  "St Alain",
+                  "proverb":  "Pluie de septembre est bonne à la vigne et aux semailles.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "09-10":  {
+                  "saint":  "Ste Inès",
+                  "proverb":  "En septembre, si tu es prudent, achète grains et vêtements.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "09-11":  {
+                  "saint":  "St Adelphe",
+                  "proverb":  "Beau septembre, octobre pluvieux.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "09-12":  {
+                  "saint":  "St Apollinaire",
+                  "proverb":  "Septembre humide, pas de liquide.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "09-13":  {
+                  "saint":  "St Aimé",
+                  "proverb":  "À la Saint-Michel, la chaleur remonte au ciel.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "09-14":  {
+                  "saint":  "La Sainte-Croix",
+                  "proverb":  "Pluie de septembre est bonne à la vigne et aux semailles.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "09-15":  {
+                  "saint":  "St Roland",
+                  "proverb":  "En septembre, si tu es prudent, achète grains et vêtements.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "09-16":  {
+                  "saint":  "Ste Édith",
+                  "proverb":  "Beau septembre, octobre pluvieux.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "09-17":  {
+                  "saint":  "St Renaud",
+                  "proverb":  "Septembre humide, pas de liquide.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "09-18":  {
+                  "saint":  "Ste Nadège",
+                  "proverb":  "À la Saint-Michel, la chaleur remonte au ciel.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "09-19":  {
+                  "saint":  "Ste Émilie",
+                  "proverb":  "Pluie de septembre est bonne à la vigne et aux semailles.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "09-20":  {
+                  "saint":  "St Davy",
+                  "proverb":  "En septembre, si tu es prudent, achète grains et vêtements.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "09-21":  {
+                  "saint":  "St Matthieu",
+                  "proverb":  "Beau septembre, octobre pluvieux.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "09-22":  {
+                  "saint":  "St Maurice",
+                  "proverb":  "Septembre humide, pas de liquide.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "09-23":  {
+                  "saint":  "Automne (St Constant)",
+                  "proverb":  "À la Saint-Michel, la chaleur remonte au ciel.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "09-24":  {
+                  "saint":  "Ste Thècle",
+                  "proverb":  "Pluie de septembre est bonne à la vigne et aux semailles.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "09-25":  {
+                  "saint":  "St Hermann",
+                  "proverb":  "En septembre, si tu es prudent, achète grains et vêtements.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "09-26":  {
+                  "saint":  "St Côme \u0026 St Damien",
+                  "proverb":  "Beau septembre, octobre pluvieux.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "09-27":  {
+                  "saint":  "St Vincent de Paul",
+                  "proverb":  "Septembre humide, pas de liquide.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "09-28":  {
+                  "saint":  "St Venceslas",
+                  "proverb":  "À la Saint-Michel, la chaleur remonte au ciel.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "09-29":  {
+                  "saint":  "St Michel",
+                  "proverb":  "Pluie de septembre est bonne à la vigne et aux semailles.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "09-30":  {
+                  "saint":  "St Jérôme",
+                  "proverb":  "En septembre, si tu es prudent, achète grains et vêtements.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "10-01":  {
+                  "saint":  "Ste Thérèse de l\u0027Enfant-Jésus",
+                  "proverb":  "Gelée d\u0027octobre rend le vigneron sobre.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "10-02":  {
+                  "saint":  "St Léger",
+                  "proverb":  "Octobre glacé fait vermines trépasser.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "10-03":  {
+                  "saint":  "St Gérard",
+                  "proverb":  "Brouillard d\u0027octobre, pluie de novembre.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "10-04":  {
+                  "saint":  "St François d\u0027Assise",
+                  "proverb":  "À la Saint-Bruno, les feuilles tombent à flots.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "10-05":  {
+                  "saint":  "Ste Fleur",
+                  "proverb":  "En octobre, qui ne fume rien ne récolte rien.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "10-06":  {
+                  "saint":  "St Bruno",
+                  "proverb":  "Gelée d\u0027octobre rend le vigneron sobre.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "10-07":  {
+                  "saint":  "St Serge",
+                  "proverb":  "Octobre glacé fait vermines trépasser.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "10-08":  {
+                  "saint":  "Ste Pélagie",
+                  "proverb":  "Brouillard d\u0027octobre, pluie de novembre.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "10-09":  {
+                  "saint":  "St Denis",
+                  "proverb":  "À la Saint-Bruno, les feuilles tombent à flots.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "10-10":  {
+                  "saint":  "St Ghislain",
+                  "proverb":  "En octobre, qui ne fume rien ne récolte rien.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "10-11":  {
+                  "saint":  "St Firmin",
+                  "proverb":  "Gelée d\u0027octobre rend le vigneron sobre.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "10-12":  {
+                  "saint":  "St Wilfried",
+                  "proverb":  "Octobre glacé fait vermines trépasser.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "10-13":  {
+                  "saint":  "St Géraud",
+                  "proverb":  "Brouillard d\u0027octobre, pluie de novembre.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "10-14":  {
+                  "saint":  "St Juste",
+                  "proverb":  "À la Saint-Bruno, les feuilles tombent à flots.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "10-15":  {
+                  "saint":  "Ste Thérèse d\u0027Avila",
+                  "proverb":  "En octobre, qui ne fume rien ne récolte rien.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "10-16":  {
+                  "saint":  "Ste Edwige",
+                  "proverb":  "Gelée d\u0027octobre rend le vigneron sobre.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "10-17":  {
+                  "saint":  "St Baudouin",
+                  "proverb":  "Octobre glacé fait vermines trépasser.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "10-18":  {
+                  "saint":  "St Luc",
+                  "proverb":  "Brouillard d\u0027octobre, pluie de novembre.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "10-19":  {
+                  "saint":  "St René",
+                  "proverb":  "À la Saint-Bruno, les feuilles tombent à flots.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "10-20":  {
+                  "saint":  "Ste Adeline",
+                  "proverb":  "En octobre, qui ne fume rien ne récolte rien.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "10-21":  {
+                  "saint":  "Ste Céline",
+                  "proverb":  "Gelée d\u0027octobre rend le vigneron sobre.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "10-22":  {
+                  "saint":  "Ste Élodie",
+                  "proverb":  "Octobre glacé fait vermines trépasser.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "10-23":  {
+                  "saint":  "St Jean de Capistran",
+                  "proverb":  "Brouillard d\u0027octobre, pluie de novembre.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "10-24":  {
+                  "saint":  "St Florentin",
+                  "proverb":  "À la Saint-Bruno, les feuilles tombent à flots.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "10-25":  {
+                  "saint":  "St Crépin",
+                  "proverb":  "En octobre, qui ne fume rien ne récolte rien.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "10-26":  {
+                  "saint":  "St Dimitri",
+                  "proverb":  "Gelée d\u0027octobre rend le vigneron sobre.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "10-27":  {
+                  "saint":  "Ste Émeline",
+                  "proverb":  "Octobre glacé fait vermines trépasser.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "10-28":  {
+                  "saint":  "St Simon \u0026 St Jude",
+                  "proverb":  "Brouillard d\u0027octobre, pluie de novembre.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "10-29":  {
+                  "saint":  "St Narcisse",
+                  "proverb":  "À la Saint-Bruno, les feuilles tombent à flots.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "10-30":  {
+                  "saint":  "Ste Bienvenue",
+                  "proverb":  "En octobre, qui ne fume rien ne récolte rien.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "10-31":  {
+                  "saint":  "St Quentin",
+                  "proverb":  "Gelée d\u0027octobre rend le vigneron sobre.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "11-01":  {
+                  "saint":  "Toussaint",
+                  "proverb":  "À la Toussaint, les blés sont semés et tous les fruits rentrés.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "11-02":  {
+                  "saint":  "Défunts",
+                  "proverb":  "Novembre chaud au début, froid à la fin.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "11-03":  {
+                  "saint":  "St Hubert",
+                  "proverb":  "À la Sainte-Catherine, tout bois prend racine.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "11-04":  {
+                  "saint":  "St Charles",
+                  "proverb":  "Vent de novembre arrache la dernière feuille.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "11-05":  {
+                  "saint":  "Ste Sylvie",
+                  "proverb":  "Brouillard en novembre, l\u0027hiver sera tendre.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "11-06":  {
+                  "saint":  "Ste Bertille",
+                  "proverb":  "À la Toussaint, les blés sont semés et tous les fruits rentrés.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "11-07":  {
+                  "saint":  "Ste Carine",
+                  "proverb":  "Novembre chaud au début, froid à la fin.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "11-08":  {
+                  "saint":  "St Geoffroy",
+                  "proverb":  "À la Sainte-Catherine, tout bois prend racine.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "11-09":  {
+                  "saint":  "St Théodore",
+                  "proverb":  "Vent de novembre arrache la dernière feuille.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "11-10":  {
+                  "saint":  "St Léon",
+                  "proverb":  "Brouillard en novembre, l\u0027hiver sera tendre.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "11-11":  {
+                  "saint":  "Armistice 1918 (St Martin)",
+                  "proverb":  "À la Toussaint, les blés sont semés et tous les fruits rentrés.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "11-12":  {
+                  "saint":  "St Christian",
+                  "proverb":  "Novembre chaud au début, froid à la fin.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "11-13":  {
+                  "saint":  "St Brice",
+                  "proverb":  "À la Sainte-Catherine, tout bois prend racine.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "11-14":  {
+                  "saint":  "St Sidoine",
+                  "proverb":  "Vent de novembre arrache la dernière feuille.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "11-15":  {
+                  "saint":  "St Albert",
+                  "proverb":  "Brouillard en novembre, l\u0027hiver sera tendre.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "11-16":  {
+                  "saint":  "Ste Marguerite",
+                  "proverb":  "À la Toussaint, les blés sont semés et tous les fruits rentrés.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "11-17":  {
+                  "saint":  "Ste Élisabeth",
+                  "proverb":  "Novembre chaud au début, froid à la fin.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "11-18":  {
+                  "saint":  "Ste Aude",
+                  "proverb":  "À la Sainte-Catherine, tout bois prend racine.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "11-19":  {
+                  "saint":  "St Tanguy",
+                  "proverb":  "Vent de novembre arrache la dernière feuille.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "11-20":  {
+                  "saint":  "St Edmond",
+                  "proverb":  "Brouillard en novembre, l\u0027hiver sera tendre.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "11-21":  {
+                  "saint":  "Présentation de Marie",
+                  "proverb":  "À la Toussaint, les blés sont semés et tous les fruits rentrés.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "11-22":  {
+                  "saint":  "Ste Cécile",
+                  "proverb":  "Novembre chaud au début, froid à la fin.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "11-23":  {
+                  "saint":  "St Clément",
+                  "proverb":  "À la Sainte-Catherine, tout bois prend racine.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "11-24":  {
+                  "saint":  "Ste Flora",
+                  "proverb":  "Vent de novembre arrache la dernière feuille.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "11-25":  {
+                  "saint":  "Ste Catherine",
+                  "proverb":  "Brouillard en novembre, l\u0027hiver sera tendre.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "11-26":  {
+                  "saint":  "Ste Delphine",
+                  "proverb":  "À la Toussaint, les blés sont semés et tous les fruits rentrés.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "11-27":  {
+                  "saint":  "St Séverin",
+                  "proverb":  "Novembre chaud au début, froid à la fin.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "11-28":  {
+                  "saint":  "St Jacques de la Marche",
+                  "proverb":  "À la Sainte-Catherine, tout bois prend racine.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "11-29":  {
+                  "saint":  "St Saturnin",
+                  "proverb":  "Vent de novembre arrache la dernière feuille.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "11-30":  {
+                  "saint":  "St André",
+                  "proverb":  "Brouillard en novembre, l\u0027hiver sera tendre.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "12-01":  {
+                  "saint":  "Ste Florence",
+                  "proverb":  "Décembre froid, si la neige abonde, en une année féconde le laboureur a foi.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "12-02":  {
+                  "saint":  "Ste Viviane",
+                  "proverb":  "Noël au balcon, Pâques au tison.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "12-03":  {
+                  "saint":  "St François-Xavier",
+                  "proverb":  "À la Sainte-Luce, le jour croît du saut d\u0027une puce.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "12-04":  {
+                  "saint":  "Ste Barbara",
+                  "proverb":  "Vent d\u0027ouest à la Saint-Nicolas, hiver doux ne manquera pas.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "12-05":  {
+                  "saint":  "St Gérald",
+                  "proverb":  "Neige de décembre est engrais pour la terre.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "12-06":  {
+                  "saint":  "St Nicolas",
+                  "proverb":  "Décembre froid, si la neige abonde, en une année féconde le laboureur a foi.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "12-07":  {
+                  "saint":  "St Ambroise",
+                  "proverb":  "Noël au balcon, Pâques au tison.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "12-08":  {
+                  "saint":  "Immaculée Conception",
+                  "proverb":  "À la Sainte-Luce, le jour croît du saut d\u0027une puce.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "12-09":  {
+                  "saint":  "St Pierre Fourier",
+                  "proverb":  "Vent d\u0027ouest à la Saint-Nicolas, hiver doux ne manquera pas.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "12-10":  {
+                  "saint":  "St Romaric",
+                  "proverb":  "Neige de décembre est engrais pour la terre.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "12-11":  {
+                  "saint":  "St Daniel",
+                  "proverb":  "Décembre froid, si la neige abonde, en une année féconde le laboureur a foi.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "12-12":  {
+                  "saint":  "Ste Jeanne-Françoise",
+                  "proverb":  "Noël au balcon, Pâques au tison.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "12-13":  {
+                  "saint":  "Ste Lucie",
+                  "proverb":  "À la Sainte-Luce, le jour croît du saut d\u0027une puce.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "12-14":  {
+                  "saint":  "Ste Odile",
+                  "proverb":  "Vent d\u0027ouest à la Saint-Nicolas, hiver doux ne manquera pas.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "12-15":  {
+                  "saint":  "Ste Ninon",
+                  "proverb":  "Neige de décembre est engrais pour la terre.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "12-16":  {
+                  "saint":  "Ste Alice",
+                  "proverb":  "Décembre froid, si la neige abonde, en une année féconde le laboureur a foi.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              },
+    "12-17":  {
+                  "saint":  "St Gaël",
+                  "proverb":  "Noël au balcon, Pâques au tison.",
+                  "quote":  "La simplicité est la sophistication suprême. — Léonard de Vinci",
+                  "joke":  "Pourquoi les canards sont toujours à l\u0027heure ? Parce qu\u0027ils sont dans l\u0027étang."
+              },
+    "12-18":  {
+                  "saint":  "St Gatien",
+                  "proverb":  "À la Sainte-Luce, le jour croît du saut d\u0027une puce.",
+                  "quote":  "Le bonheur n\u0027est pas une destination, c\u0027est une façon de voyager. — Margaret Lee Runbeck",
+                  "joke":  "Quel est le comble pour un jardinier ? De raconter des salades."
+              },
+    "12-19":  {
+                  "saint":  "St Urbain",
+                  "proverb":  "Vent d\u0027ouest à la Saint-Nicolas, hiver doux ne manquera pas.",
+                  "quote":  "Tout ce que vous avez toujours voulu se trouve de l\u0027autre côté de la peur. — George Addair",
+                  "joke":  "Que dit un zéro à un huit ? Sympa ta ceinture !"
+              },
+    "12-20":  {
+                  "saint":  "St Théophile",
+                  "proverb":  "Neige de décembre est engrais pour la terre.",
+                  "quote":  "Un voyage de mille lieues commence toujours par un premier pas. — Lao Tseu",
+                  "joke":  "Pourquoi les girafes n\u0027existent pas ? Parce que c\u0027est un cou monté."
+              },
+    "12-21":  {
+                  "saint":  "Hiver (St Pierre Canisius)",
+                  "proverb":  "Décembre froid, si la neige abonde, en une année féconde le laboureur a foi.",
+                  "quote":  "La connaissance s\u0027acquiert par l\u0027expérience, tout le reste n\u0027est que de l\u0027information. — Albert Einstein",
+                  "joke":  "Quel est le comble pour un pilote d\u0027avion ? D\u0027avoir un coup de pompe."
+              },
+    "12-22":  {
+                  "saint":  "Ste Françoise-Xavière",
+                  "proverb":  "Noël au balcon, Pâques au tison.",
+                  "quote":  "On ne voit bien qu\u0027avec le cœur. L\u0027essentiel est invisible pour les yeux. — Antoine de Saint-Exupéry",
+                  "joke":  "Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ? Un chat-peint de Noël !"
+              },
+    "12-23":  {
+                  "saint":  "St Armand",
+                  "proverb":  "À la Sainte-Luce, le jour croît du saut d\u0027une puce.",
+                  "quote":  "Il vaut mieux allumer une bougie que maudire l\u0027obscurité. — Proverbe chinois",
+                  "joke":  "Quel est le fruit le plus dynamique ? La pêche !"
+              },
+    "12-24":  {
+                  "saint":  "Ste Adèle",
+                  "proverb":  "Vent d\u0027ouest à la Saint-Nicolas, hiver doux ne manquera pas.",
+                  "quote":  "La patience est amère, mais son fruit est doux. — Jean-Jacques Rousseau",
+                  "joke":  "Pourquoi le livre de maths est-il toujours triste ? Parce qu\u0027il a trop de problèmes."
+              },
+    "12-25":  {
+                  "saint":  "Noël",
+                  "proverb":  "Neige de décembre est engrais pour la terre.",
+                  "quote":  "Agis comme s\u0027il était impossible d\u0027échouer. — Winston Churchill",
+                  "joke":  "Que fait un crocodile quand il rencontre une superbe femelle ? Il l\u0027accoste !"
+              },
+    "12-26":  {
+                  "saint":  "St Étienne",
+                  "proverb":  "Décembre froid, si la neige abonde, en une année féconde le laboureur a foi.",
+                  "quote":  "La vie, c\u0027est comme une bicyclette, il faut avancer pour ne pas perdre l\u0027équilibre. — Albert Einstein",
+                  "joke":  "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !"
+              },
+    "12-27":  {
+                  "saint":  "St Jean",
+                  "proverb":  "Noël au balcon, Pâques au tison.",
+                  "quote":  "Le succès n\u0027est pas final, l\u0027échec n\u0027est pas fatal : c\u0027est le courage de continuer qui compte. — Winston Churchill",
+                  "joke":  "Que dit une imprimante dans l\u0027eau ? J\u0027ai papier !"
+              },
+    "12-28":  {
+                  "saint":  "Sts Innocents",
+                  "proverb":  "À la Sainte-Luce, le jour croît du saut d\u0027une puce.",
+                  "quote":  "Il n\u0027y a pas de vent favorable pour celui qui ne sait pas où il va. — Sénèque",
+                  "joke":  "Quel est le comble pour un électricien ? De ne pas être au courant."
+              },
+    "12-29":  {
+                  "saint":  "St David",
+                  "proverb":  "Vent d\u0027ouest à la Saint-Nicolas, hiver doux ne manquera pas.",
+                  "quote":  "La plus grande gloire n\u0027est pas de ne jamais tomber, mais de se relever à chaque chute. — Confucius",
+                  "joke":  "Pourquoi les poissons détestent l\u0027ordinateur ? À cause d\u0027Internet."
+              },
+    "12-30":  {
+                  "saint":  "St Roger",
+                  "proverb":  "Neige de décembre est engrais pour la terre.",
+                  "quote":  "Fais de ta vie un rêve, et d\u0027un rêve, une réalité. — Antoine de Saint-Exupéry",
+                  "joke":  "Que fait une fraise sur un cheval ? Tagada !"
+              },
+    "12-31":  {
+                  "saint":  "St Sylvestre",
+                  "proverb":  "Décembre froid, si la neige abonde, en une année féconde le laboureur a foi.",
+                  "quote":  "Ce n\u0027est pas parce que les choses sont difficiles que nous n\u0027osons pas, c\u0027est parce que nous n\u0027osons pas qu\u0027elles sont difficiles. — Sénèque",
+                  "joke":  "Quel est le sport préféré des insectes ? Le cricket."
+              }
+}

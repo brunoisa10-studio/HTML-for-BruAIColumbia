@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Drawer Columbia</title>
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-touch-callout: none; }
+  html, body {
+    margin: 0; padding: 6px; width: 100%; height: 100%;
+    font-family: sans-serif; color: #fff;
+    background: rgba(10, 14, 20, 0.88); border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .top-bar { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; flex-shrink: 0; }
+  .search-box {
+    flex: 1; min-width: 0; display: flex; align-items: center; background: #141922;
+    border: 1px solid rgba(0, 229, 255, 0.45); border-radius: 9px; padding: 0 6px;
+  }
+  .search-box.hidden-mode { border-color: #FF5252; }
+  input.search-inp {
+    width: 100%; height: 32px; background: transparent; border: none;
+    color: #fff; font-size: 12px; outline: none;
+  }
+  input.modal-inp {
+    width: 100%; height: 38px; background: #10151C; color: #fff;
+    border: 1px solid #00E5FF; border-radius: 9px; padding: 0 10px;
+    font-size: 13px; outline: none; user-select: text;
+  }
+  .icon-btn {
+    height: 32px; min-width: 28px; padding: 0 5px; border-radius: 9px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; font-size: 11px; font-weight: bold; display: flex;
+    align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+  }
+  .icon-btn.active { border-color: #00E5FF; color: #00E5FF; background: rgba(0,229,255,0.18); }
+  .icon-btn.danger { border-color: #FF5252; color: #FF5252; background: rgba(255,82,82,0.18); }
+  .scroll-zone { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding-bottom: 12px;
+  }
+  .list { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; }
+  .tile {
+    min-width: 0; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; padding: 4px 2px;
+    border-radius: 8px; background: rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .tile:active { background: rgba(0,229,255,0.22); transform: scale(0.94); }
+  .list-row {
+    display: flex; align-items: center; gap: 8px; padding: 5px 8px;
+    border-radius: 8px; background: rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .app-img { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; margin-bottom: 2px; pointer-events: none; }
+  .list-row .app-img { width: 24px; height: 24px; margin-bottom: 0; }
+  .folder-preview {
+    width: 32px; height: 32px; border-radius: 8px; margin-bottom: 2px; padding: 2px;
+    background: rgba(0, 229, 255, 0.14); border: 1px solid rgba(0, 229, 255, 0.45);
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; pointer-events: none;
+  }
+  .folder-preview img { width: 100%; height: 100%; border-radius: 2px; object-fit: contain; }
+  .lbl {
+    font-size: 9px; color: #fff; text-align: center; width: 100%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  }
+  .hide-labels .lbl { display: none; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.84); display: none;
+    align-items: center; justify-content: center; padding: 14px; z-index: 50;
+  }
+  .modal-card {
+    width: 100%; max-width: 290px; background: #1A1F26; border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .menu-opt {
+    padding: 9px 11px; border-radius: 9px; background: rgba(255,255,255,0.08);
+    font-size: 13px; font-weight: bold; color: #fff; cursor: pointer;
+  }
+  .menu-opt:active { background: rgba(0,229,255,0.25); }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="search-box" id="searchBox">
+    <input type="text" class="search-inp" id="searchInput" placeholder="Rechercher..." oninput="renderDrawer()">
+    <span style="color:#888; font-weight:bold; padding:3px; cursor:pointer;" onclick="clearSearch()">✕</span>
+  </div>
+  <div class="icon-btn active" id="lblBtn" onclick="toggleLabels()" title="Afficher/Masquer noms">Aa</div>
+  <div class="icon-btn" id="catModeBtn" onclick="toggleCatSearch()" title="Label / Catégorie">🏷️</div>
+  <div class="icon-btn" id="viewModeBtn" onclick="toggleViewMode()" title="Grille / Liste">☰</div>
+  <div class="icon-btn" id="hiddenBtn" onclick="toggleHiddenMode()" title="Applis masquées">👁️</div>
+</div>
+
+<div class="scroll-zone">
+  <div id="drawerContainer" class="grid"></div>
+</div>
+
+<div id="folderModal" class="modal">
+  <div class="modal-card" style="max-width:320px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span id="openedFolderTitle" style="font-size:15px; font-weight:bold; color:#00E5FF;"></span>
+      <div style="display:flex; gap:6px;">
+        <span class="icon-btn" style="height:28px;" onclick="renameOpenedFolder()">✎</span>
+        <span class="icon-btn danger" style="height:28px;" onclick="deleteOpenedFolder()">🗑</span>
+        <span class="icon-btn" style="height:28px;" onclick="closeModals()">✕</span>
+      </div>
+    </div>
+    <div id="folderAppsGrid" class="grid" style="margin-top:8px; max-height:220px; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<div id="contextModal" class="modal" onclick="if(event.target===this) closeModals()">
+  <div class="modal-card">
+    <div id="ctxTitle" style="font-size:14px; font-weight:bold; color:#00E5FF; margin-bottom:2px;"></div>
+    <div class="menu-opt" onclick="ctxCreateFolder()">📁 Créer un dossier</div>
+    <div class="menu-opt" onclick="ctxOpenAddToFolder()">➕ Ajouter à un dossier</div>
+    <div class="menu-opt" onclick="ctxEditCategory()">🏷️ Catégorie / Tag</div>
+    <div class="menu-opt" id="ctxHideLabel" onclick="ctxToggleHidden()">🙈 Masquer l'application</div>
+    <div class="menu-opt" onclick="ctxAppInfo()">ℹ️ Infos de l'application</div>
+    <div class="menu-opt" style="color:#FF6B6B;" onclick="ctxUninstall()">🗑️ Désinstaller</div>
+    <div class="menu-opt" style="text-align:center; color:#999;" onclick="closeModals()">Fermer</div>
+  </div>
+</div>
+
+<div id="pickFolderModal" class="modal" onclick="if(event.target===this) closeModals()">
+  <div class="modal-card">
+    <div style="font-size:14px; font-weight:bold; color:#FFD54F;">Choisir un dossier</div>
+    <div id="pickFolderList" style="display:flex; flex-direction:column; gap:6px; max-height:180px; overflow-y:auto;"></div>
+    <div class="menu-opt" style="text-align:center; color:#999;" onclick="closeModals()">Annuler</div>
+  </div>
+</div>
+
+<div id="inputModal" class="modal">
+  <div class="modal-card">
+    <div id="inputModalTitle" style="font-size:14px; font-weight:bold; color:#00E5FF;"></div>
+    <input type="text" class="modal-inp" id="inputModalField" placeholder="">
+    <div style="display:flex; gap:8px; margin-top:4px;">
+      <div class="menu-opt" style="flex:1; text-align:center; color:#999;" onclick="closeInputModal()">Annuler</div>
+      <div class="menu-opt" style="flex:1; text-align:center; color:#2ECC71;" onclick="confirmInputModal()">OK</div>
+    </div>
+  </div>
+</div>
+<script>
+  const SAF_FILE = "columbia_drawer.txt";
+  let allApps = [];
+  let iconCache = {};
+  let config = { folders: [], hidden: [], categories: {}, showLabels: true };
+  let isListMode = false;
+  let isCatSearch = false;
+  let showHidden = false;
+  let ctxApp = null;
+  let openedFolderId = null;
+  let inputCallback = null;
+
+  function loadDrawerData() {
+    if (!window.AndroidBridge) return;
+    try {
+      allApps = JSON.parse(window.AndroidBridge.getInstalledAppsJson() || "[]");
+    } catch (_) {}
+    if (window.AndroidBridge.getDataAsync) {
+      window.AndroidBridge.getDataAsync(SAF_FILE, "");
+    }
+    renderDrawer();
+  }
+
+  function onAndroidDataChanged(fileName, value) {
+    if (fileName === SAF_FILE && value) {
+      try {
+        const parsed = JSON.parse(value);
+        config.folders = parsed.folders || [];
+        config.hidden = parsed.hidden || [];
+        config.categories = parsed.categories || {};
+        config.showLabels = parsed.showLabels !== undefined ? parsed.showLabels : true;
+        document.getElementById('lblBtn').classList.toggle('active', config.showLabels);
+        renderDrawer();
+      } catch (_) {}
+    }
+  }
+
+  function saveDrawerConfig() {
+    if (window.AndroidBridge?.saveData) {
+      window.AndroidBridge.saveData(SAF_FILE, JSON.stringify(config));
+    }
+  }
+
+  function loadIconAsync(pkg, imgEl) {
+    if (iconCache[pkg]) { imgEl.src = iconCache[pkg]; return; }
+    setTimeout(() => {
+      if (!window.AndroidBridge?.getAppIconBase64) return;
+      const b64 = window.AndroidBridge.getAppIconBase64(pkg);
+      if (b64) { iconCache[pkg] = b64; imgEl.src = b64; }
+    }, 0);
+  }
+
+  function renderDrawer() {
+    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    const container = document.getElementById('drawerContainer');
+    container.className = (isListMode ? 'list' : 'grid') + ((!isListMode && !config.showLabels) ? ' hide-labels' : '');
+    container.innerHTML = '';
+
+    if (!showHidden && !q && !isListMode) {
+      config.folders.forEach(folder => {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        const preview = document.createElement('div');
+        preview.className = 'folder-preview';
+        folder.packages.slice(0, 4).forEach(pkg => {
+          const im = document.createElement('img');
+          loadIconAsync(pkg, im);
+          preview.appendChild(im);
+        });
+        const lbl = document.createElement('div');
+        lbl.className = 'lbl';
+        lbl.style.color = '#00E5FF';
+        lbl.style.fontWeight = 'bold';
+        lbl.textContent = folder.name;
+        tile.appendChild(preview);
+        tile.appendChild(lbl);
+        tile.onclick = () => openFolderModal(folder.id);
+        container.appendChild(tile);
+      });
+    }
+
+    const filtered = allApps.filter(app => {
+      const isHid = config.hidden.includes(app.packageName);
+      if (showHidden !== isHid) return false;
+      if (!q) return true;
+      if (isCatSearch) {
+        const cat = (config.categories[app.packageName] || '').toLowerCase();
+        return cat.includes(q);
+      }
+      return app.label.toLowerCase().includes(q);
+    });
+
+    filtered.forEach(app => {
+      const el = document.createElement('div');
+      el.className = isListMode ? 'list-row' : 'tile';
+
+      const img = document.createElement('img');
+      img.className = 'app-img';
+      loadIconAsync(app.packageName, img);
+
+      const lbl = document.createElement('div');
+      lbl.className = 'lbl';
+      if (isListMode) lbl.style.textAlign = 'left';
+      const catTag = config.categories[app.packageName];
+      lbl.textContent = (isCatSearch && catTag) ? `${app.label} [${catTag}]` : app.label;
+
+      el.appendChild(img);
+      el.appendChild(lbl);
+
+      el.onclick = () => window.AndroidBridge?.launchApp(app.packageName);
+      el.oncontextmenu = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        openContextMenu(app);
+      };
+      container.appendChild(el);
+    });
+  }
+  function clearSearch() { document.getElementById('searchInput').value = ''; renderDrawer(); }
+
+  function toggleLabels() {
+    config.showLabels = !config.showLabels;
+    document.getElementById('lblBtn').classList.toggle('active', config.showLabels);
+    saveDrawerConfig();
+    renderDrawer();
+  }
+
+  function toggleCatSearch() {
+    isCatSearch = !isCatSearch;
+    document.getElementById('catModeBtn').classList.toggle('active', isCatSearch);
+    document.getElementById('searchInput').placeholder = isCatSearch ? "Par catégorie..." : "Rechercher...";
+    renderDrawer();
+  }
+
+  function toggleViewMode() {
+    isListMode = !isListMode;
+    document.getElementById('viewModeBtn').textContent = isListMode ? '⊞' : '☰';
+    renderDrawer();
+  }
+
+  function toggleHiddenMode() {
+    showHidden = !showHidden;
+    document.getElementById('hiddenBtn').classList.toggle('danger', showHidden);
+    document.getElementById('searchBox').classList.toggle('hidden-mode', showHidden);
+    renderDrawer();
+  }
+
+  function closeModals() {
+    document.getElementById('folderModal').style.display = 'none';
+    document.getElementById('contextModal').style.display = 'none';
+    document.getElementById('pickFolderModal').style.display = 'none';
+    document.getElementById('inputModal').style.display = 'none';
+  }
+
+  function openInputModal(title, initialVal, cb) {
+    closeModals();
+    inputCallback = cb;
+    document.getElementById('inputModalTitle').textContent = title;
+    const field = document.getElementById('inputModalField');
+    field.value = initialVal || '';
+    document.getElementById('inputModal').style.display = 'flex';
+    setTimeout(() => field.focus(), 60);
+  }
+  function closeInputModal() { inputCallback = null; document.getElementById('inputModal').style.display = 'none'; }
+  function confirmInputModal() {
+    const val = document.getElementById('inputModalField').value;
+    const cb = inputCallback;
+    closeInputModal();
+    if (cb) cb(val);
+  }
+
+  function openContextMenu(app) {
+    ctxApp = app;
+    document.getElementById('ctxTitle').textContent = app.label;
+    const isHid = config.hidden.includes(app.packageName);
+    document.getElementById('ctxHideLabel').textContent = isHid ? "👁️ Réafficher l'application" : "🙈 Masquer l'application";
+    document.getElementById('contextModal').style.display = 'flex';
+  }
+
+  function ctxCreateFolder() {
+    if (!ctxApp) return;
+    const targetApp = ctxApp;
+    openInputModal("Nom du nouveau dossier", targetApp.label, name => {
+      if (name && name.trim()) {
+        config.folders.push({ id: "fld_" + Date.now(), name: name.trim(), packages: [targetApp.packageName] });
+        saveDrawerConfig();
+        renderDrawer();
+      }
+    });
+  }
+
+  function ctxOpenAddToFolder() {
+    if (!ctxApp) return;
+    if (config.folders.length === 0) { ctxCreateFolder(); return; }
+    const list = document.getElementById('pickFolderList');
+    list.innerHTML = '';
+    config.folders.forEach(f => {
+      const opt = document.createElement('div');
+      opt.className = 'menu-opt';
+      opt.textContent = `📁 ${f.name} (${f.packages.length})`;
+      opt.onclick = () => {
+        if (!f.packages.includes(ctxApp.packageName)) f.packages.push(ctxApp.packageName);
+        saveDrawerConfig();
+        renderDrawer();
+        closeModals();
+      };
+      list.appendChild(opt);
+    });
+    document.getElementById('contextModal').style.display = 'none';
+    document.getElementById('pickFolderModal').style.display = 'flex';
+  }
+
+  function ctxEditCategory() {
+    if (!ctxApp) return;
+    const targetApp = ctxApp;
+    const cur = config.categories[targetApp.packageName] || '';
+    openInputModal(`Catégorie (${targetApp.label})`, cur, res => {
+      if (res.trim()) config.categories[targetApp.packageName] = res.trim();
+      else delete config.categories[targetApp.packageName];
+      saveDrawerConfig();
+      renderDrawer();
+    });
+  }
+
+  function ctxToggleHidden() {
+    if (!ctxApp) return;
+    const idx = config.hidden.indexOf(ctxApp.packageName);
+    if (idx >= 0) config.hidden.splice(idx, 1);
+    else config.hidden.push(ctxApp.packageName);
+    saveDrawerConfig();
+    renderDrawer();
+    closeModals();
+  }
+
+  function ctxAppInfo() { if (ctxApp) window.AndroidBridge?.openAppInfo(ctxApp.packageName); closeModals(); }
+  function ctxUninstall() { if (ctxApp) window.AndroidBridge?.uninstallApp(ctxApp.packageName); closeModals(); }
+
+  function openFolderModal(folderId) {
+    openedFolderId = folderId;
+    const folder = config.folders.find(f => f.id === folderId);
+    if (!folder) return;
+    document.getElementById('openedFolderTitle').textContent = `📁 ${folder.name}`;
+    const grid = document.getElementById('folderAppsGrid');
+    grid.innerHTML = '';
+    folder.packages.forEach(pkg => {
+      const app = allApps.find(a => a.packageName === pkg);
+      if (!app) return;
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      const img = document.createElement('img');
+      img.className = 'app-img';
+      loadIconAsync(pkg, img);
+      const lbl = document.createElement('div');
+      lbl.className = 'lbl';
+      lbl.textContent = app.label;
+      tile.appendChild(img);
+      tile.appendChild(lbl);
+      tile.onclick = () => { closeModals(); window.AndroidBridge?.launchApp(pkg); };
+      tile.oncontextmenu = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        folder.packages = folder.packages.filter(p => p !== pkg);
+        saveDrawerConfig();
+        renderDrawer();
+        openFolderModal(folderId);
+      };
+      grid.appendChild(tile);
+    });
+    document.getElementById('folderModal').style.display = 'flex';
+  }
+
+  function renameOpenedFolder() {
+    const folder = config.folders.find(f => f.id === openedFolderId);
+    if (!folder) return;
+    openInputModal("Renommer le dossier", folder.name, n => {
+      if (n && n.trim()) {
+        folder.name = n.trim();
+        saveDrawerConfig();
+        renderDrawer();
+        openFolderModal(openedFolderId);
+      }
+    });
+  }
+
+  function deleteOpenedFolder() {
+    config.folders = config.folders.filter(f => f.id !== openedFolderId);
+    saveDrawerConfig();
+    renderDrawer();
+    closeModals();
+  }
+
+  loadDrawerData();
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>International Clocks</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 14px 16px;
+    border-radius: 22px;
+    background: rgba(18, 18, 18, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .title {
+    text-align: center;
+    color: #00ffff;
+    font-size: clamp(13px, 3.8vw, 17px);
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+
+  .clocks-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 6px;
+  }
+
+  .clock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .city-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .flag {
+    font-size: clamp(16px, 4.5vw, 22px);
+    line-height: 1;
+  }
+
+  .city-name {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: clamp(12px, 3.4vw, 15px);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .time-val {
+    color: #ffffff;
+    font-size: clamp(17px, 5vw, 22px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  /* Grille 2x2 automatique si le panneau est large / Landscape */
+  @media (min-aspect-ratio: 11/10) {
+    .clocks-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .clock-item {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">INTERNATIONAL CLOCKS</div>
+    <div class="clocks-list">
+      <div class="clock-item">
+        <div class="city-row">
+          <span class="flag">🇧🇪</span>
+          <span class="city-name">Middelkerke (Local)</span>
+        </div>
+        <div class="time-val" id="t-brussels">--:--:--</div>
+      </div>
+
+      <div class="clock-item">
+        <div class="city-row">
+          <span class="flag">🇬🇧</span>
+          <span class="city-name">London (UK)</span>
+        </div>
+        <div class="time-val" id="t-london">--:--:--</div>
+      </div>
+
+      <div class="clock-item">
+        <div class="city-row">
+          <span class="flag">🇮🇳</span>
+          <span class="city-name">Chennai &amp; Pune (IST)</span>
+        </div>
+        <div class="time-val" id="t-kolkata">--:--:--</div>
+      </div>
+
+      <div class="clock-item">
+        <div class="city-row">
+          <span class="flag">🇲🇽</span>
+          <span class="city-name">Guadalajara (CST)</span>
+        </div>
+        <div class="time-val" id="t-mexico">--:--:--</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const zones = [
+    { id: "t-brussels", tz: "Europe/Brussels" },
+    { id: "t-london",   tz: "Europe/London" },
+    { id: "t-kolkata",  tz: "Asia/Kolkata" },
+    { id: "t-mexico",   tz: "America/Mexico_City" }
+  ];
+
+  const formatters = zones.map(z => ({
+    el: document.getElementById(z.id),
+    fmt: new Intl.DateTimeFormat("fr-BE", {
+      timeZone: z.tz,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    })
+  }));
+
+  function updateClocks() {
+    const now = new Date();
+    for (const item of formatters) {
+      item.el.textContent = item.fmt.format(now);
+    }
+  }
+
+  updateClocks();
+  setInterval(updateClocks, 1000);
+</script>
+</body>
+</html>

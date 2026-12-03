@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mots Mêlés</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: sans-serif;
+    background: transparent;
+    color: #fff;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #appWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transform-origin: top center;
+    width: 100%;
+    max-width: 350px;
+  }
+  .top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .left-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  select, button {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 7px;
+    padding: 4px 6px;
+    font-size: 11px;
+    font-weight: bold;
+  }
+  select option { background: #1e1e1e; color: #fff; }
+  .btn-accent { background: rgba(0, 229, 255, 0.2); border-color: #00e5ff; color: #00e5ff; }
+  .btn-green { background: rgba(46, 204, 113, 0.2); border-color: #2ecc71; color: #2ecc71; }
+  .btn-warn { background: rgba(255, 193, 7, 0.2); border-color: #ffc107; color: #ffc107; }
+
+  table.grid {
+    border-collapse: collapse;
+    border: 2px solid #00e5ff;
+    background: rgba(0, 0, 0, 0.72);
+  }
+  table.grid td {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+    color: #eceff1;
+    padding: 0;
+  }
+  table.grid td.start-cell {
+    background: rgba(0, 229, 255, 0.45) !important;
+    color: #fff;
+    outline: 1.5px solid #00e5ff;
+  }
+  table.grid td.found-cell {
+    background: rgba(46, 204, 113, 0.35);
+    color: #a5f3fc;
+  }
+  table.grid td.hint-cell {
+    background: rgba(255, 193, 7, 0.45) !important;
+    color: #fff;
+  }
+
+  .words-panel {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
+    padding: 6px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    justify-content: center;
+  }
+  .word-item {
+    font-size: 11px;
+    font-weight: bold;
+    color: #e0f7fa;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .word-item.found {
+    text-decoration: line-through;
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.15);
+    opacity: 0.75;
+  }
+  .status-line {
+    font-size: 11px;
+    color: #b2ebf2;
+    text-align: center;
+  }
+
+  @media (orientation: landscape) {
+    #appWrapper {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+      max-width: 720px;
+      gap: 8px;
+    }
+    .left-panel {
+      order: 1;
+      width: 215px;
+      flex-shrink: 0;
+    }
+    table.grid {
+      order: 2;
+      flex-shrink: 0;
+    }
+    .top-bar {
+      order: 3;
+      width: 132px;
+      flex-shrink: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+    }
+    .top-bar select,
+    .top-bar button {
+      width: 100%;
+      padding: 5px 6px;
+      font-size: 11px;
+      text-align: center;
+    }
+    .words-panel {
+      gap: 4px 5px;
+      padding: 6px;
+    }
+    .word-item {
+      font-size: 10px;
+      padding: 2px 4px;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="appWrapper">
+
+<div class="top-bar">
+  <select id="themeSelect"></select>
+  <select id="diffSelect">
+    <option value="FACILE">FACILE</option>
+    <option value="MOYEN">MOYEN</option>
+    <option value="DIFFICILE" selected>DIFFICILE</option>
+  </select>
+  <select id="sizeSelect">
+    <option value="12">12×12</option>
+    <option value="15" selected>15×15</option>
+    <option value="18">18×18</option>
+  </select>
+  <button id="btnGen" class="btn-accent">Générer</button>
+  <button id="btnWeb" class="btn-green">Web 🎲</button>
+  <button id="btnHint" class="btn-warn">Indice</button>
+  <button id="btnScale">85%</button>
+</div>
+
+<table class="grid" id="gridTable"></table>
+
+<div class="left-panel">
+  <div class="words-panel" id="wordsPanel"></div>
+  <div class="status-line" id="statusLine">Touche début puis fin d'un mot.</div>
+</div>
+
+</div>
+<script>
+const BUILTIN_THEMES = {
+  "Logique": "SUDOKU,CHIFFRE,GRILLE,LOGIQUE,LIGNE,COLONNE,BLOC,CASE,REGLE,SOLUTION,STRATEGIE,DEDUCTION,POSSIBLE,UNIQUE,COMBINAISON,SINGLE",
+  "Informatique": "ANDROID,KOTLIN,LAUNCHER,WIDGET,SCRIPT,SERVEUR,RESEAU,CLAVIER,ECRAN,FICHIER,DOSSIER,MEMOIRE,SYSTEME,PROCESSEUR,CODAGE,DONNEES",
+  "Nature": "MONTAGNE,OCEAN,FORET,RIVIERE,VOLCAN,GLACIER,DESERT,PRAIRIE,FALAISE,CASCADE,NUAGE,ORAGE,HORIZON,SOLEIL,ETOILE,PLAGE",
+  "Espace": "PLANETE,GALAXIE,COMETE,ASTEROIDE,NEBULEUSE,SATELLITE,ORBITE,ECLIPSE,COSMOS,FUSEE,STATION,METEORE,GRAVITE,LUNE,MARS,SATURNE",
+  "Cuisine": "FROMAGE,BRIOCHE,CARAMEL,CHOCOLAT,VANILLE,CANNELLE,NOISETTE,AMANDE,PISTACHE,FRAMBOISE,ABRICOT,CITRON,ORANGE,PRALINE,CREME,GATEAU"
+};
+
+let allThemes = Object.assign({}, BUILTIN_THEMES);
+let grid = new Array();
+let wordEntries = new Array();
+let startCell = null;
+let hintCell = null;
+
+const SCALES = new Array(1.0, 0.85, 0.75);
+let scaleIndex = 1;
+
+function applyScale() {
+  const s = SCALES.at(scaleIndex) || 0.85;
+  document.getElementById("appWrapper").style.zoom = String(s);
+  document.getElementById("btnScale").textContent = Math.round(s * 100) + "%";
+}
+
+function normalizeWord(w) {
+  return w.toUpperCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Z]/g, "");
+}
+
+function populateThemeSelect(selectedKey) {
+  const sel = document.getElementById("themeSelect");
+  const prev = selectedKey || sel.value || "Logique";
+  sel.innerHTML = "";
+  Object.keys(allThemes).forEach(k => {
+    const opt = document.createElement("option");
+    opt.value = k;
+    opt.textContent = k;
+    sel.appendChild(opt);
+  });
+  if (allThemes[prev]) sel.value = prev;
+}
+
+function getAllowedDirections(diff) {
+  const dRight = new Array(1, 0);
+  const dDown = new Array(0, 1);
+  const dLeft = new Array(-1, 0);
+  const dUp = new Array(0, -1);
+  const dDR = new Array(1, 1);
+  const dDL = new Array(1, -1);
+  const dUR = new Array(-1, 1);
+  const dUL = new Array(-1, -1);
+
+  if (diff === "FACILE") return new Array(dRight, dDown);
+  if (diff === "MOYEN") return new Array(dRight, dDown, dLeft, dUp);
+  return new Array(dRight, dDown, dLeft, dUp, dDR, dDL, dUR, dUL);
+}
+
+function pickWordsForTheme(themeName, maxLen) {
+  const raw = allThemes[themeName] || BUILTIN_THEMES["Logique"];
+  const list = raw.split(",")
+    .map(normalizeWord)
+    .filter(w => w.length >= 3 && w.length <= maxLen);
+
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = list.at(i);
+    list[i] = list.at(j);
+    list[j] = t;
+  }
+  const picked = list.slice(0, 15);
+  picked.sort((a, b) => b.length - a.length);
+  return picked;
+}
+
+function tryPlaceWord(g, size, word, dirs) {
+  const L = word.length;
+  for (let k = 0; k < 1500; k++) {
+    const d = dirs.at(Math.floor(Math.random() * dirs.length));
+    const dx = d.at(0), dy = d.at(1);
+    const xMin = dx === -1 ? L - 1 : 0;
+    const xMax = dx === 1 ? size - L : size - 1;
+    const yMin = dy === -1 ? L - 1 : 0;
+    const yMax = dy === 1 ? size - L : size - 1;
+    if (xMax < xMin || yMax < yMin) continue;
+
+    const sx = xMin + Math.floor(Math.random() * (xMax - xMin + 1));
+    const sy = yMin + Math.floor(Math.random() * (yMax - yMin + 1));
+
+    let ok = true;
+    for (let i = 0; i < L; i++) {
+      const ch = g[sy + i * dy][sx + i * dx];
+      if (ch !== "" && ch !== word.charAt(i)) { ok = false; break; }
+    }
+    if (ok) {
+      const cells = new Array();
+      for (let i = 0; i < L; i++) {
+        const r = sy + i * dy, c = sx + i * dx;
+        g[r][c] = word.charAt(i);
+        cells.push({ r: r, c: c });
+      }
+      return cells;
+    }
+  }
+  return null;
+}
+
+function generatePuzzle() {
+  const size = parseInt(document.getElementById("sizeSelect").value, 10) || 15;
+  const diff = document.getElementById("diffSelect").value || "DIFFICILE";
+  const themeName = document.getElementById("themeSelect").value || "Logique";
+  const words = pickWordsForTheme(themeName, size);
+  const dirs = getAllowedDirections(diff);
+
+  let bestGrid = null;
+  let bestEntries = null;
+
+  for (let retry = 0; retry < 10; retry++) {
+    const g = new Array();
+    for (let r = 0; r < size; r++) {
+      const row = new Array();
+      for (let c = 0; c < size; c++) row.push("");
+      g.push(row);
+    }
+
+    const entries = new Array();
+    let allOk = true;
+    for (let i = 0; i < words.length; i++) {
+      const w = words.at(i);
+      const cells = tryPlaceWord(g, size, w, dirs);
+      if (cells) {
+        entries.push({ word: w, placed: true, found: false, cells: cells });
+      } else {
+        allOk = false;
+      }
+    }
+    bestGrid = g;
+    bestEntries = entries;
+    if (allOk) break;
+  }
+
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (bestGrid[r][c] === "") {
+        bestGrid[r][c] = letters.charAt(Math.floor(Math.random() * 26));
+      }
+    }
+  }
+
+  grid = bestGrid;
+  wordEntries = bestEntries;
+  startCell = null;
+  hintCell = null;
+  updateStatus();
+  renderAll();
+  saveState();
+}
+function onCellTap(r, c) {
+  hintCell = null;
+  if (!startCell) {
+    startCell = { r: r, c: c };
+    document.getElementById("statusLine").textContent = "Départ (" + (r + 1) + "," + (c + 1) + ") — touche la fin.";
+    renderGrid();
+    return;
+  }
+  if (startCell.r === r && startCell.c === c) {
+    startCell = null;
+    updateStatus();
+    renderGrid();
+    return;
+  }
+
+  const dr = r - startCell.r;
+  const dc = c - startCell.c;
+  const steps = Math.max(Math.abs(dr), Math.abs(dc));
+  const isStraight = (dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc));
+
+  if (isStraight && steps > 0) {
+    const stepR = dr === 0 ? 0 : dr / Math.abs(dr);
+    const stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+    let forward = "", backward = "";
+    for (let i = 0; i <= steps; i++) {
+      const ch = grid[startCell.r + i * stepR][startCell.c + i * stepC];
+      forward += ch;
+      backward = ch + backward;
+    }
+
+    let matched = false;
+    for (let i = 0; i < wordEntries.length; i++) {
+      const item = wordEntries.at(i);
+      if (!item.found && (item.word === forward || item.word === backward)) {
+        item.found = true;
+        matched = true;
+        document.getElementById("statusLine").textContent = "Trouvé : " + item.word + " !";
+        break;
+      }
+    }
+    if (!matched) document.getElementById("statusLine").textContent = "Non trouvé (" + forward + ").";
+  } else {
+    document.getElementById("statusLine").textContent = "Alignement invalide.";
+  }
+
+  startCell = null;
+  renderAll();
+  saveState();
+}
+
+function updateStatus() {
+  const total = wordEntries.length;
+  const foundCount = wordEntries.filter(w => w.found).length;
+  if (total > 0 && foundCount === total) {
+    document.getElementById("statusLine").textContent = "Bravo ! Tous les mots (" + foundCount + "/" + total + ") trouvés !";
+  } else {
+    document.getElementById("statusLine").textContent = "Trouvés : " + foundCount + " / " + total + " — touche début puis fin.";
+  }
+}
+
+function renderGrid() {
+  const tbl = document.getElementById("gridTable");
+  tbl.innerHTML = "";
+  const size = grid.length;
+  if (size === 0) return;
+
+  const isLand = window.innerWidth > window.innerHeight;
+  const cellPx = Math.max(12, Math.floor((isLand ? 245 : 330) / size));
+  const fontPx = Math.max(10, Math.floor(cellPx * 0.62));
+
+  const foundSet = {};
+  wordEntries.forEach(w => {
+    if (w.found) w.cells.forEach(pt => { foundSet[pt.r + "_" + pt.c] = true; });
+  });
+
+  for (let r = 0; r < size; r++) {
+    const tr = document.createElement("tr");
+    for (let c = 0; c < size; c++) {
+      const td = document.createElement("td");
+      td.style.width = cellPx + "px";
+      td.style.height = cellPx + "px";
+      td.style.fontSize = fontPx + "px";
+      td.textContent = grid[r][c];
+
+      if (foundSet[r + "_" + c]) td.classList.add("found-cell");
+      if (startCell && startCell.r === r && startCell.c === c) td.classList.add("start-cell");
+      if (hintCell && hintCell.r === r && hintCell.c === c) td.classList.add("hint-cell");
+
+      td.onclick = function() { onCellTap(r, c); };
+      tr.appendChild(td);
+    }
+    tbl.appendChild(tr);
+  }
+}
+
+function renderWords() {
+  const panel = document.getElementById("wordsPanel");
+  panel.innerHTML = "";
+  wordEntries.forEach(item => {
+    const span = document.createElement("span");
+    span.className = "word-item";
+    if (item.found) span.classList.add("found");
+    span.textContent = item.word;
+    panel.appendChild(span);
+  });
+}
+
+function renderAll() {
+  renderGrid();
+  renderWords();
+}
+
+function showHint() {
+  const remaining = wordEntries.filter(w => !w.found && w.cells.length > 0);
+  if (remaining.length === 0) return;
+  const target = remaining.at(0);
+  hintCell = target.cells.at(0);
+  document.getElementById("statusLine").textContent = "Indice : 1ère lettre de " + target.word + " en (" + (hintCell.r + 1) + "," + (hintCell.c + 1) + ").";
+  renderGrid();
+}
+
+function processWebWordsJson(jsonText) {
+  const status = document.getElementById("statusLine");
+  const size = parseInt(document.getElementById("sizeSelect").value, 10) || 15;
+  try {
+    const data = JSON.parse(jsonText);
+    const list = (data && data.query && data.query.random) ? data.query.random : [];
+    const cleanWords = list
+      .filter(item => item && item.title && item.title.indexOf(" ") < 0 && item.title.indexOf("-") < 0)
+      .map(item => normalizeWord(item.title))
+      .filter(w => w.length >= 4 && w.length <= Math.min(12, size));
+
+    const uniqueWords = Array.from(new Set(cleanWords));
+    if (uniqueWords.length < 6) throw new Error("Pas assez de mots valides");
+
+    allThemes["Wiktionnaire 🎲"] = uniqueWords.join(",");
+    populateThemeSelect("Wiktionnaire 🎲");
+    generatePuzzle();
+    status.textContent = "Grille générée avec " + uniqueWords.slice(0, 15).length + " mots du Wiktionnaire !";
+  } catch (e) {
+    status.textContent = "Erreur JSON : " + e.message;
+  }
+}
+
+async function fetchRandomWebWords() {
+  const status = document.getElementById("statusLine");
+  const apiUrl = "https://" + "trouve-mot" + ".fr/api/random/25";
+  status.textContent = "Téléchargement de nouveaux mots français...";
+
+  try {
+    const resp = await fetch(apiUrl);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+
+    const size = parseInt(document.getElementById("sizeSelect").value, 10) || 15;
+    const cleanWords = data
+      .map(item => normalizeWord(item.name || ""))
+      .filter(w => w.length >= 4 && w.length <= Math.min(12, size));
+
+    const uniqueWords = Array.from(new Set(cleanWords));
+    if (uniqueWords.length < 6) throw new Error("Pas assez de mots valides");
+
+    allThemes["Trouve-Mot 🎲"] = uniqueWords.join(",");
+    populateThemeSelect("Trouve-Mot 🎲");
+    generatePuzzle();
+    status.textContent = "Grille générée avec " + uniqueWords.slice(0, 15).length + " mots français !";
+  } catch (e) {
+    status.textContent = "Erreur : " + e.message;
+  }
+}
+
+function saveState() {
+  const payload = JSON.stringify({
+    theme: document.getElementById("themeSelect").value,
+    diff: document.getElementById("diffSelect").value,
+    size: document.getElementById("sizeSelect").value,
+    webWords: allThemes["Web Aléatoire"] || "",
+    grid: grid,
+    wordEntries: wordEntries,
+    scaleIndex: scaleIndex
+  });
+  try { localStorage.setItem("bruai_mots_meles_save", payload); } catch (e) {}
+  try { if (window.AndroidBridge && AndroidBridge.saveData) AndroidBridge.saveData("mots_meles_save.txt", payload); } catch (e) {}
+}
+
+function initGame(savedJson) {
+  if (savedJson) {
+    try {
+      const data = JSON.parse(savedJson);
+      if (data && data.webWords) allThemes["Web Aléatoire"] = data.webWords;
+      populateThemeSelect();
+      if (data && data.grid && data.grid.length > 0 && data.wordEntries) {
+        if (data.theme && allThemes[data.theme]) document.getElementById("themeSelect").value = data.theme;
+        if (data.diff) document.getElementById("diffSelect").value = data.diff;
+        if (data.size) document.getElementById("sizeSelect").value = data.size;
+        grid = data.grid;
+        wordEntries = data.wordEntries;
+        scaleIndex = typeof data.scaleIndex === "number" ? data.scaleIndex : 1;
+        applyScale();
+        updateStatus();
+        renderAll();
+        return;
+      }
+    } catch (e) {}
+  }
+  populateThemeSelect();
+  applyScale();
+  generatePuzzle();
+}
+
+document.getElementById("btnGen").onclick = generatePuzzle;
+document.getElementById("btnWeb").onclick = fetchRandomWebWords;
+document.getElementById("btnHint").onclick = showHint;
+document.getElementById("btnScale").onclick = function() {
+  scaleIndex = (scaleIndex + 1) % SCALES.length;
+  applyScale();
+  saveState();
+};
+window.addEventListener("resize", renderGrid);
+
+initGame(localStorage.getItem("bruai_mots_meles_save"));
+setTimeout(renderGrid, 200);
+if (window.AndroidBridge && AndroidBridge.getDataAsync) {
+  window.onMotsMelesSaveLoaded = function(data) {
+    if (data && data.indexOf("wordEntries") >= 0) initGame(data);
+  };
+  AndroidBridge.getDataAsync("mots_meles_save.txt", "onMotsMelesSaveLoaded");
+}
+</script>
+</body>
+</html>

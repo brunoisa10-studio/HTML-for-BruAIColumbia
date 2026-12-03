@@ -1,0 +1,244 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>BruAi Music</title>
+    <style>
+        * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+        html, body {
+            margin: 0; padding: 0; width: 100%; height: 240px; overflow: hidden;
+            background: transparent !important;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #ffffff;
+        }
+        .container { width: 100%; height: 100%; display: flex; flex-direction: column; padding: 6px; }
+        .header { display: flex; align-items: center; padding: 2px 6px 6px 2px; cursor: pointer; }
+        .header-icon { width: 24px; height: 24px; fill: #ffffff; flex-shrink: 0; }
+        .header-label { font-size: 16px; font-weight: 600; margin-left: 8px; flex-shrink: 0; }
+        .now-playing { flex: 1; margin-left: 16px; overflow: hidden; }
+        .np-artist { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .np-title { font-size: 12px; color: rgba(255, 255, 255, 0.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .main-row { display: flex; flex: 1; gap: 6px; overflow: hidden; }
+        .playlist-box {
+            width: 120px; height: 190px; border-radius: 10px;
+            background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px; overflow-y: auto; scrollbar-width: none;
+        }
+        .playlist-box::-webkit-scrollbar { display: none; }
+        .empty-list { font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+        .song-item { padding: 3px 4px; border-radius: 6px; margin-bottom: 3px; overflow: hidden; }
+        .song-item.active { background: rgba(255, 255, 255, 0.16); }
+        .song-artist, .song-title { white-space: nowrap; display: inline-block; min-width: 100%; }
+        .song-artist { font-size: 12px; text-decoration: underline; color: rgba(255, 255, 255, 0.65); }
+        .song-item.active .song-artist { font-size: 13px; color: #ffffff; font-weight: 600; }
+        .song-title { font-size: 11px; color: rgba(255, 255, 255, 0.65); }
+        .song-item.active .song-title { font-size: 12px; color: #ffffff; }
+        .marquee-active { animation: listMarquee 7s linear infinite; }
+        @keyframes listMarquee {
+            0%, 15% { transform: translateX(0); }
+            85%, 100% { transform: translateX(var(--scroll-dist)); }
+        }
+        .right-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-bottom: 2px; }
+        .artwork-wrapper {
+            width: 150px; height: 150px; border-radius: 10px; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        #artwork-img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        #artwork-placeholder { width: 80px; height: 80px; fill: rgba(255, 255, 255, 0.8); }
+        .controls { width: 100%; display: flex; align-items: center; justify-content: center; gap: 28px; }
+        .ctrl-btn { background: transparent; border: none; padding: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .ctrl-btn:active { opacity: 0.5; transform: scale(0.92); }
+        .ctrl-btn svg { fill: #ffffff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header" onclick="openMusicApp()">
+        <svg class="header-icon" viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>
+        <span class="header-label">Musique</span>
+        <div class="now-playing">
+            <div class="np-artist" id="np-artist">Artiste inconnu</div>
+            <div class="np-title" id="np-title">Rien en lecture</div>
+        </div>
+    </div>
+
+    <div class="main-row">
+        <div class="playlist-box" id="playlist-box"><div class="empty-list">Aucune musique</div></div>
+
+        <div class="right-col">
+            <div class="artwork-wrapper">
+                <img id="artwork-img" alt="Pochette" />
+                <svg id="artwork-placeholder" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            </div>
+
+            <div class="controls">
+                <button class="ctrl-btn" id="btn-prev" aria-label="Précédent"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+                <button class="ctrl-btn" onclick="sendSignal('PlayPause')" aria-label="Lecture Pause">
+                    <svg id="icon-play" width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="icon-pause" width="34" height="34" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <button class="ctrl-btn" id="btn-next" aria-label="Suivant"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    let lastSong = null;
+    let lastListRaw = null;
+    let lastIsPlaying = null;
+
+    function openMusicApp() {
+        if (window.AndroidBridge && window.AndroidBridge.launchApp) {
+            window.AndroidBridge.launchApp("com.bruno.bruaizik");
+        }
+    }
+
+    function sendSignal(signalFile) {
+        if (window.AndroidBridge && window.AndroidBridge.saveData) {
+            window.AndroidBridge.saveData(signalFile, "1");
+        }
+    }
+
+    function bindLongPressButton(btnId, shortSignal, longSignal) {
+        const btn = document.getElementById(btnId);
+        let pressTimer = null;
+        let isLongPress = false;
+
+        const startPress = (e) => {
+            e.preventDefault();
+            isLongPress = false;
+            pressTimer = setTimeout(() => { isLongPress = true; sendSignal(longSignal); }, 600);
+        };
+        const endPress = (e) => {
+            e.preventDefault();
+            clearTimeout(pressTimer);
+            if (!isLongPress) sendSignal(shortSignal);
+        };
+        const cancelPress = () => clearTimeout(pressTimer);
+
+        btn.addEventListener("touchstart", startPress);
+        btn.addEventListener("touchend", endPress);
+        btn.addEventListener("touchcancel", cancelPress);
+        btn.addEventListener("mousedown", startPress);
+        btn.addEventListener("mouseup", endPress);
+    }
+
+    function pollSafMusic() {
+        if (!window.AndroidBridge) return;
+        window.AndroidBridge.getDataAsync("CurrentSong.txt", "");
+        window.AndroidBridge.getDataAsync("SongList.txt", "");
+        window.AndroidBridge.getDataAsync("IsPlaying.txt", "NOT_FOUND");
+    }
+
+    function onAndroidDataChanged(fileName, value) {
+        if (fileName === "CurrentSong.txt") {
+            if (value !== lastSong) {
+                lastSong = value;
+                const sepIdx = value.indexOf(" - ");
+                const artist = sepIdx !== -1 ? value.substring(0, sepIdx).trim() : "";
+                const title = sepIdx !== -1 ? value.substring(sepIdx + 3).trim() : value.trim();
+
+                document.getElementById("np-artist").innerText = artist || "Artiste inconnu";
+                document.getElementById("np-title").innerText = title || "Rien en lecture";
+
+                if (window.AndroidBridge.getImageBase64Async) {
+                    window.AndroidBridge.getImageBase64Async("current_artwork.jpg");
+                }
+            }
+        }
+        else if (fileName === "IsPlaying.txt") {
+            if (value !== lastIsPlaying) {
+                lastIsPlaying = value;
+                const playing = (value !== "NOT_FOUND");
+                document.getElementById("icon-play").style.display = playing ? "none" : "block";
+                document.getElementById("icon-pause").style.display = playing ? "block" : "none";
+            }
+        }
+        else if (fileName === "SongList.txt") {
+            if (value !== lastListRaw) {
+                lastListRaw = value;
+                renderPlaylist(value);
+            }
+        }
+        else if (fileName === "current_artwork.jpg") {
+            const img = document.getElementById("artwork-img");
+            const placeholder = document.getElementById("artwork-placeholder");
+            if (value && value.startsWith("data:image")) {
+                img.src = value;
+                img.style.display = "block";
+                placeholder.style.display = "none";
+            } else {
+                img.style.display = "none";
+                placeholder.style.display = "block";
+            }
+        }
+    }
+
+    function renderPlaylist(rawText) {
+        const box = document.getElementById("playlist-box");
+        const lines = rawText.split("\n").filter(l => l.includes("|"));
+
+        if (lines.length === 0) {
+            box.innerHTML = '<div class="empty-list">Aucune musique</div>';
+            return;
+        }
+
+        box.innerHTML = "";
+        let activeElement = null;
+
+        lines.forEach(line => {
+            const idx = line.indexOf("|");
+            const isCurrent = line.substring(0, idx).trim() === "1";
+            const fullTitle = line.substring(idx + 1).trim();
+            const sepIdx = fullTitle.indexOf(" - ");
+            const artist = sepIdx !== -1 ? fullTitle.substring(0, sepIdx).trim() : fullTitle;
+            const title = sepIdx !== -1 ? fullTitle.substring(sepIdx + 3).trim() : "";
+
+            const item = document.createElement("div");
+            item.className = "song-item" + (isCurrent ? " active" : "");
+
+            const artistDiv = document.createElement("div");
+            artistDiv.className = "song-artist";
+            artistDiv.innerText = artist;
+
+            const titleDiv = document.createElement("div");
+            titleDiv.className = "song-title";
+            titleDiv.innerText = title;
+
+            item.appendChild(artistDiv);
+            item.appendChild(titleDiv);
+            box.appendChild(item);
+
+            [artistDiv, titleDiv].forEach(el => {
+                const overflow = el.scrollWidth - item.clientWidth;
+                if (overflow > 0) {
+                    el.style.setProperty("--scroll-dist", `-${overflow + 8}px`);
+                    el.classList.add("marquee-active");
+                }
+            });
+
+            if (isCurrent) activeElement = item;
+        });
+
+        if (activeElement) {
+            activeElement.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        bindLongPressButton("btn-prev", "Prev.txt", "BackToFirst.txt");
+        bindLongPressButton("btn-next", "Next.txt", "GoToLast.txt");
+
+        pollSafMusic();
+        setInterval(pollSafMusic, 1000);
+    });
+</script>
+</body>
+</html>
+

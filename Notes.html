@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BruAINotes Widget</title>
+    <style>
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+        body { padding: 6px; box-sizing: border-box; font-family: sans-serif; color: #FFFFFF; background: rgba(11, 46, 27, 0.28); border-radius: 14px; }
+        .notes-column { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; }
+        .search-row { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; flex-shrink: 0; }
+        .search-wrap { flex: 1; position: relative; display: flex; align-items: center; }
+        .search-input { width: 100%; height: 40px; background: #082415; border: 1px solid #6EE7B7; border-radius: 10px; padding: 0 30px 0 12px; color: #FFFFFF; font-size: 13px; outline: none; box-sizing: border-box; }
+        .search-input::placeholder { color: #A7F3D0; opacity: 0.7; font-size: 12px; }
+        .clear-btn { position: absolute; right: 8px; color: #A7F3D0; font-size: 14px; font-weight: bold; cursor: pointer; display: none; padding: 4px; }
+        .app-launcher-btn { width: 40px; height: 40px; background-color: #134E2E; border: 1px solid #6EE7B7; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .grid-container { flex: 1; min-height: 0; width: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; padding-right: 2px; box-sizing: border-box; }
+        .empty-message { color: #A7F3D0; font-size: 12px; text-align: center; margin-top: 40px; }
+        .notes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 4px 2px 14px 2px; }
+        .note-card { border: 1.5px solid rgba(167, 243, 208, 0.75); border-radius: 12px; padding: 10px; min-height: 105px; box-sizing: border-box; display: flex; flex-direction: column; cursor: pointer; overflow: hidden; }
+        .note-title { font-size: 14px; font-weight: bold; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+        .note-category { font-size: 10px; font-weight: 600; color: #ECFDF5; background-color: rgba(5, 25, 14, 0.65); border: 1px solid #6EE7B7; border-radius: 16px; padding: 1px 6px; align-self: flex-start; margin-bottom: 6px; }
+        .element-row { display: flex; align-items: center; width: 100%; margin: 1px 0; }
+        .note-text { font-size: 11px; line-height: 1.3; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .note-checkbox { width: 10px; height: 10px; background: #051A0E; border: 1px solid #6EE7B7; border-radius: 2px; margin-right: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .checkmark { color: #00FF88; font-size: 7px; font-weight: 900; }
+        .text-checked { color: #9CA3AF !important; text-decoration: line-through !important; }
+        .note-image { width: 100%; height: 75px; object-fit: cover; border-radius: 6px; border: 0.5px solid rgba(255, 255, 255, 0.3); background-color: rgba(0, 0, 0, 0.4); margin-top: 6px; margin-bottom: 4px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+<div class="notes-column">
+    <div class="search-row">
+        <div class="search-wrap">
+            <input type="text" id="searchBox" class="search-input" placeholder="Rechercher titre, catégorie, contenu..." oninput="filterNotes()">
+            <span id="clearSearchBtn" class="clear-btn" onclick="clearSearch()">✕</span>
+        </div>
+        <div class="app-launcher-btn" onclick="openNotesApp('')"><span>🔲</span></div>
+    </div>
+    <div class="grid-container">
+        <div id="emptyMessage" class="empty-message" style="display: none;">Aucune note BruAINotes</div>
+        <div id="notesGrid" class="notes-grid"></div>
+    </div>
+</div>
+<script>
+    let notesMap = {};
+    let noteFilesList = [];
+    const htmlDecoder = document.createElement('textarea');
+
+    function openNotesApp(fileName) {
+        if (!window.AndroidBridge) return;
+        const target = (fileName || "").trim();
+        if (target !== "" && window.AndroidBridge.saveData) {
+            window.AndroidBridge.saveData("OpenNoteRequest.txt", target);
+        }
+        if (window.AndroidBridge.launchBruAiNotes) {
+            window.AndroidBridge.launchBruAiNotes(target);
+        } else if (window.AndroidBridge.launchApp) {
+            window.AndroidBridge.launchApp("com.bruno.bruainotes");
+        }
+    }
+
+    function clearSearch() {
+        document.getElementById('searchBox').value = "";
+        filterNotes();
+    }
+
+    function loadNotesFromSaf() {
+        if (!window.AndroidBridge || !window.AndroidBridge.listSafFiles) return;
+        try {
+            const rawList = window.AndroidBridge.listSafFiles("Note_");
+            noteFilesList = JSON.parse(rawList || "[]").filter(name => name.endsWith(".txt"));
+            if (noteFilesList.length === 0) {
+                notesMap = {};
+                filterNotes();
+                return;
+            }
+            Object.keys(notesMap).forEach(k => { if (!noteFilesList.includes(k)) delete notesMap[k]; });
+            noteFilesList.forEach(fileName => window.AndroidBridge.getDataAsync(fileName, ""));
+        } catch (e) { console.error(e); }
+    }
+
+    function onAndroidDataChanged(fileName, value) {
+        if (noteFilesList.includes(fileName) && value) {
+            try {
+                const parsed = JSON.parse(value);
+                parsed.fileName = fileName;
+                notesMap[fileName] = parsed;
+                filterNotes();
+            } catch (e) {}
+        }
+    }
+
+    function fixCardSapinColor(colorStr) {
+        const sapin = "#12472A";
+        if (!colorStr || !colorStr.startsWith("#")) return sapin;
+        const hex = (colorStr.length === 9 ? "#" + colorStr.substring(3) : colorStr).toUpperCase();
+        if (["#000000", "#121212", "#141414", "#1A1A1A", "#1E1E1E", "#202020"].includes(hex)) return sapin;
+        return hex;
+    }
+
+    function fixTextColor(colorStr) {
+        if (!colorStr || !colorStr.startsWith("#")) return "#FFFFFF";
+        return colorStr.length === 9 ? "#" + colorStr.substring(3) : colorStr;
+    }
+
+    function normalizeForSearch(str) {
+        if (!str) return "";
+        htmlDecoder.innerHTML = String(str).replace(/<[^>]*>/g, " ").replace(/\[x\]/gi, " ").replace(/\[ \]/g, " ");
+        return htmlDecoder.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function extractFullNoteSearchText(note) {
+        let chunks = [note.title || "", note.category || "", typeof note.content === "string" ? note.content : "", typeof note.text === "string" ? note.text : ""];
+        const rawElements = note.elements || note.blocks || note.items || [];
+        if (Array.isArray(rawElements)) {
+            rawElements.forEach(el => {
+                if (typeof el === "string") chunks.push(el);
+                else if (el && typeof el === "object") {
+                    chunks.push(el.text ?? el.content ?? el.value ?? el.body ?? "");
+                    if (Array.isArray(el.items)) el.items.forEach(sub => chunks.push(typeof sub === "string" ? sub : (sub.text ?? sub.content ?? "")));
+                }
+            });
+        }
+        return normalizeForSearch(chunks.join(" "));
+    }
+    function renderNotes(notes) {
+        const grid = document.getElementById('notesGrid');
+        const emptyMsg = document.getElementById('emptyMessage');
+        grid.innerHTML = "";
+        if (!notes || notes.length === 0) { emptyMsg.style.display = "block"; return; }
+        emptyMsg.style.display = "none";
+
+        notes.forEach(note => {
+            const card = document.createElement('div');
+            card.className = 'note-card';
+            card.style.backgroundColor = fixCardSapinColor(note.backgroundColor || note.color);
+            card.onclick = () => openNotesApp(note.fileName);
+
+            let cardContent = `<div class="note-title">${note.title || ""}</div>`;
+            if (note.category && note.category.trim() !== "") cardContent += `<div class="note-category">${note.category}</div>`;
+
+            const rawElements = note.elements || note.blocks || note.items || [];
+            if (Array.isArray(rawElements) && rawElements.length > 0) {
+                rawElements.forEach(element => {
+                    const typeStr = (element.type || "").toLowerCase();
+                    const rawText = element.text ?? element.content ?? "";
+                    const imgSrc = element.imageUri ?? element.uri ?? element.image ?? "";
+                    const isImage = typeStr.includes("image") || (!typeStr && imgSrc !== "");
+                    const isText = typeStr.includes("text") || (!isImage && rawText !== "");
+
+                    if (isText && rawText.trim() !== "") {
+                        const hasUnderline = rawText.includes("<u>");
+                        const hasBold = rawText.includes("<b>");
+                        const hasItalic = rawText.includes("<i>");
+                        const isCardChecked = rawText.includes("[x]");
+                        const isCardCheckbox = rawText.includes("[ ]") || isCardChecked;
+                        let cleanText = rawText.replace(/<\/?(u|b|i)>/g, "").replace(/\[x\]/g, "").replace(/\[ \]/g, "");
+                        let textStyles = `color: ${fixTextColor(element.color || "#FFFFFF")};`;
+                        if (hasBold) textStyles += "font-weight: bold;";
+                        if (hasItalic) textStyles += "font-style: italic;";
+                        if (hasUnderline && !isCardChecked) textStyles += "text-decoration: underline;";
+
+                        let rowHtml = `<div class="element-row">`;
+                        if (isCardCheckbox) rowHtml += `<div class="note-checkbox ${isCardChecked ? 'checked' : ''}">${isCardChecked ? '<span class="checkmark">✓</span>' : ''}</div>`;
+                        rowHtml += `<span class="note-text ${isCardChecked ? 'text-checked' : ''}" style="${textStyles}">${cleanText}</span></div>`;
+                        cardContent += rowHtml;
+                    } else if (isImage && imgSrc.trim() !== "") {
+                        cardContent += `<img class="note-image" src="${imgSrc}" alt="Miniature">`;
+                    }
+                });
+            } else if (typeof note.content === "string" && note.content.trim() !== "") {
+                cardContent += `<div class="element-row"><span class="note-text">${note.content}</span></div>`;
+            }
+            card.innerHTML = cardContent;
+            grid.appendChild(card);
+        });
+    }
+
+    function filterNotes() {
+        const allNotes = Object.values(notesMap);
+        const rawQuery = document.getElementById('searchBox').value;
+        const clearBtn = document.getElementById('clearSearchBtn');
+        if (clearBtn) clearBtn.style.display = rawQuery.length > 0 ? "block" : "none";
+        const query = normalizeForSearch(rawQuery.trim());
+        if (query === "") { renderNotes(allNotes); return; }
+        renderNotes(allNotes.filter(note => extractFullNoteSearchText(note).includes(query)));
+    }
+
+    loadNotesFromSaf();
+    setInterval(() => { if (document.getElementById('searchBox').value.trim() === "") loadNotesFromSaf(); }, 5000);
+</script>
+</body>
+</html>

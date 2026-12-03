@@ -1,0 +1,28 @@
+async function partagerOuTelecharger(canvas, nomFichier) {
+  canvas.toBlob(async (blob) => {
+    const fichier = new File([blob], nomFichier, { type: "image/png" });
+
+    // 1. Tente d'ouvrir le menu de partage natif du téléphone (idéal pour WebView)
+    if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
+      try {
+        await navigator.share({
+          files: [fichier],
+          title: nomFichier
+        });
+        return; // Succès
+      } catch (err) {
+        console.log("Partage annulé ou bloqué, tentative de téléchargement classique...");
+      }
+    }
+
+    // 2. Solution de secours : téléchargement classique
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nomFichier;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, "image/png");
+}

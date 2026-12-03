@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeteoDetail</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        html, body { width: 100%; height: 100%; overflow: hidden; font-family: sans-serif; color: #FFFFFF; background: rgba(10, 15, 24, 0.94); }
+        .detail-card {
+            width: 100%; height: 100%; border-radius: 24px; border: 1px solid rgba(255,255,255,0.28);
+            padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+        }
+        .header-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 8px;
+        }
+        .date-title { font-size: 16px; font-weight: 800; color: #00E5FF; text-transform: capitalize; }
+        .sub-title { font-size: 11px; color: #B0BEC5; margin-top: 2px; }
+        .close-btn {
+            background: rgba(255, 107, 107, 0.25); border: 1px solid #FF6B6B; border-radius: 10px;
+            color: #FF6B6B; font-size: 13px; font-weight: 800; padding: 6px 12px; cursor: pointer; flex-shrink: 0;
+        }
+        .loading-box {
+            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 10px; color: #00E5FF; font-size: 14px; font-weight: 700;
+        }
+        .spinner {
+            width: 32px; height: 32px; border: 3px solid rgba(0, 229, 255, 0.25);
+            border-top-color: #00E5FF; border-radius: 50%; animation: spinSlow 0.8s linear infinite;
+        }
+        .hourly-grid {
+            flex: 1; min-height: 0; overflow-y: auto; display: none; grid-template-columns: repeat(3, 1fr); gap: 7px; padding-right: 2px;
+        }
+        .hour-cell {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 14px; padding: 7px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+        }
+        .hour-time { font-size: 11px; font-weight: 700; }
+        .hour-icon { width: 44px; height: 44px; }
+        .hour-temp { font-size: 13px; font-weight: 800; color: #FFFFFF; }
+        .hour-desc { font-size: 9px; color: #E0F7FA; text-align: center; text-transform: capitalize; }
+
+        .anim-on .sun-spin { transform-box: fill-box; transform-origin: center; animation: spinSlow 14s linear infinite; }
+        .anim-on .cloud-float { transform-box: fill-box; animation: floatX 3.5s ease-in-out infinite alternate; }
+        .anim-on .cloud-float-slow { transform-box: fill-box; animation: floatX 5s ease-in-out infinite alternate-reverse; }
+        .anim-on .rain-drop { transform-box: fill-box; animation: rainFall 1s linear infinite; }
+        .anim-on .rain-drop.d2 { animation-delay: 0.33s; }
+        .anim-on .rain-drop.d3 { animation-delay: 0.66s; }
+        .anim-on .snow-flake { transform-box: fill-box; animation: snowFall 2.2s ease-in-out infinite; }
+        .anim-on .snow-flake.s2 { animation-delay: 0.7s; }
+        .anim-on .snow-flake.s3 { animation-delay: 1.4s; }
+        .anim-on .bolt-flash { animation: flashBolt 1.8s infinite; }
+        .anim-on .fog-line { transform-box: fill-box; animation: fogSlide 3s ease-in-out infinite alternate; }
+        .anim-on .star-twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 1.6s ease-in-out infinite alternate; }
+
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes floatX { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+        @keyframes rainFall { 0% { transform: translateY(-2px); opacity: 1; } 100% { transform: translateY(13px); opacity: 0; } }
+        @keyframes snowFall { 0% { transform: translateY(-2px) rotate(0deg); opacity: 1; } 100% { transform: translateY(13px) rotate(180deg); opacity: 0; } }
+        @keyframes flashBolt { 0%, 80%, 88%, 100% { opacity: 1; } 84% { opacity: 0.1; } }
+        @keyframes fogSlide { from { transform: translateX(-5px); opacity: 0.6; } to { transform: translateX(5px); opacity: 1; } }
+        @keyframes twinkle { from { opacity: 0.3; transform: scale(0.8); } to { opacity: 1; transform: scale(1.15); } }
+    </style>
+</head>
+<body>
+<div class="detail-card" onclick="event.stopPropagation()">
+    <div class="header-row">
+        <div>
+            <div id="dateTitle" class="date-title">Chargement...</div>
+            <div id="citySub" class="sub-title">Prévisions horaires</div>
+        </div>
+        <div class="close-btn" onclick="closeDetail()">✕ Fermer</div>
+    </div>
+    <div id="loadingBox" class="loading-box">
+        <div class="spinner"></div>
+        <div>Loading...</div>
+    </div>
+    <div id="hourlyGrid" class="hourly-grid"></div>
+</div>
+<script>
+    var SVG_DEFS = '<defs><radialGradient id="sunG" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="55%" stop-color="#FFB300"/><stop offset="100%" stop-color="#FB8C00"/></radialGradient><linearGradient id="moonG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF9C4"/><stop offset="100%" stop-color="#90CAF9"/></linearGradient><linearGradient id="cloudG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CFD8DC"/></linearGradient><linearGradient id="darkCloudG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#90A4AE"/><stop offset="100%" stop-color="#455A64"/></linearGradient></defs>';
+    var SUN_SVG = '<g class="sun-spin"><circle cx="50" cy="50" r="20" fill="url(#sunG)"/><g stroke="#FFB300" stroke-width="4" stroke-linecap="round"><line x1="50" y1="14" x2="50" y2="23"/><line x1="50" y1="77" x2="50" y2="86"/><line x1="14" y1="50" x2="23" y2="50"/><line x1="77" y1="50" x2="86" y2="50"/><line x1="25" y1="25" x2="31" y2="31"/><line x1="69" y1="69" x2="75" y2="75"/><line x1="75" y1="25" x2="69" y2="31"/><line x1="31" y1="69" x2="25" y2="75"/></g></g>';
+    var MOON_SVG = '<g><path d="M58 24 A24 24 0 1 0 78 62 A19 19 0 1 1 58 24 Z" fill="url(#moonG)"/><circle class="star-twinkle" cx="72" cy="28" r="2.2" fill="#FFF9C4"/><circle class="star-twinkle" cx="80" cy="42" r="1.6" fill="#FFF9C4"/></g>';
+    var CLOUD_FRONT = '<path class="cloud-float" d="M30 70 H72 A14 14 0 0 0 70 42 A18 18 0 0 0 36 38 A15 15 0 0 0 30 70 Z" fill="url(#cloudG)"/>';
+    var CLOUD_DARK = '<path class="cloud-float-slow" d="M26 68 H74 A15 15 0 0 0 72 38 A19 19 0 0 0 35 34 A16 16 0 0 0 26 68 Z" fill="url(#darkCloudG)"/>';
+
+    function buildWeatherSvg(iconName, isAnimated) {
+        var body = "";
+        switch (iconName) {
+            case "clear_day": case "mostly_clear_day": body = SUN_SVG; break;
+            case "clear_night": case "mostly_clear_night": body = MOON_SVG; break;
+            case "cloudy_day": case "partly_cloudy_day": body = '<g transform="translate(-10,-10) scale(0.82)">' + SUN_SVG + '</g>' + CLOUD_FRONT; break;
+            case "cloudy_night": case "partly_cloudy_night": body = '<g transform="translate(-8,-8) scale(0.82)">' + MOON_SVG + '</g>' + CLOUD_FRONT; break;
+            case "cloudy": case "mcloudy_day": case "mcloudy_night": case "overcast": body = '<g transform="translate(8,-8) scale(0.85)">' + CLOUD_DARK + '</g>' + CLOUD_FRONT; break;
+            case "light_rain_day": case "drizzle": body = '<g transform="translate(-10,-12) scale(0.78)">' + SUN_SVG + '</g>' + CLOUD_FRONT + '<line class="rain-drop" x1="40" y1="73" x2="37" y2="83" stroke="#4FC3F7" stroke-width="3.2" stroke-linecap="round"/><line class="rain-drop d2" x1="56" y1="73" x2="53" y2="83" stroke="#4FC3F7" stroke-width="3.2" stroke-linecap="round"/>'; break;
+            case "light_rain_night": body = '<g transform="translate(-8,-10) scale(0.78)">' + MOON_SVG + '</g>' + CLOUD_FRONT + '<line class="rain-drop" x1="40" y1="73" x2="37" y2="83" stroke="#4FC3F7" stroke-width="3.2" stroke-linecap="round"/><line class="rain-drop d2" x1="56" y1="73" x2="53" y2="83" stroke="#4FC3F7" stroke-width="3.2" stroke-linecap="round"/>'; break;
+            case "rain_day": case "rain_night": case "rain": case "light_rain": body = CLOUD_DARK + '<line class="rain-drop" x1="36" y1="71" x2="32" y2="83" stroke="#29B6F6" stroke-width="3.5" stroke-linecap="round"/><line class="rain-drop d2" x1="50" y1="71" x2="46" y2="83" stroke="#29B6F6" stroke-width="3.5" stroke-linecap="round"/><line class="rain-drop d3" x1="64" y1="71" x2="60" y2="83" stroke="#29B6F6" stroke-width="3.5" stroke-linecap="round"/>'; break;
+            case "storm": case "hurricane": body = CLOUD_DARK + '<polygon class="bolt-flash" points="51,64 41,80 49,80 45,94 61,75 52,75" fill="#FFD54F"/>'; break;
+            case "snow": case "hail": body = CLOUD_FRONT + '<circle class="snow-flake" cx="37" cy="76" r="3" fill="#E1F5FE"/><circle class="snow-flake s2" cx="51" cy="76" r="3" fill="#E1F5FE"/><circle class="snow-flake s3" cx="65" cy="76" r="3" fill="#E1F5FE"/>'; break;
+            case "fog": case "fog_day": case "fog_night": case "haze_day": case "haze_night": body = '<g transform="translate(0,-8)">' + CLOUD_FRONT + '</g><line class="fog-line" x1="24" y1="72" x2="76" y2="72" stroke="#CFD8DC" stroke-width="4" stroke-linecap="round"/><line class="fog-line" x1="30" y1="81" x2="70" y2="81" stroke="#90A4AE" stroke-width="4" stroke-linecap="round"/>'; break;
+            default: body = '<g transform="translate(-10,-10) scale(0.82)">' + SUN_SVG + '</g>' + CLOUD_FRONT;
+        }
+        return '<svg class="' + (isAnimated ? 'anim-on' : '') + '" viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible;">' + SVG_DEFS + body + '</svg>';
+    }
+
+    function itemAt(arr, idx) {
+        if (!arr || idx < 0 || idx >= arr.length) return undefined;
+        return arr.slice(idx, idx + 1).shift();
+    }
+
+    function getSaf(name, def) {
+        try {
+            if (!window.AndroidBridge || !window.AndroidBridge.getData) return def;
+            var v = window.AndroidBridge.getData(name, def);
+            return (v === null || v === undefined || v.trim() === "") ? def : v.trim();
+        } catch (e) { return def; }
+    }
+
+    function closeDetail() {
+        document.getElementById("hourlyGrid").style.display = "none";
+        document.getElementById("hourlyGrid").innerHTML = "";
+        document.getElementById("dateTitle").textContent = "Chargement...";
+        document.getElementById("loadingBox").style.display = "flex";
+        if (window.AndroidBridge && window.AndroidBridge.closeWeatherDetail) {
+            window.AndroidBridge.closeWeatherDetail();
+        }
+    }
+
+
+    function mapOMCodeToIcon(code, isDay) {
+        if (code === 0 || code === 1) return isDay ? "clear_day" : "clear_night";
+        if (code === 2) return isDay ? "cloudy_day" : "cloudy_night";
+        if (code === 3) return isDay ? "mcloudy_day" : "mcloudy_night";
+        if (code === 45 || code === 48) return "fog";
+        if (code === 51 || code === 53 || code === 55) return isDay ? "light_rain_day" : "light_rain_night";
+        if (code === 61 || code === 63 || code === 65) return isDay ? "rain_day" : "rain_night";
+        if (code === 71 || code === 73 || code === 75) return "snow";
+        if (code === 95 || code === 96 || code === 99) return "storm";
+        return isDay ? "cloudy_day" : "cloudy_night";
+    }
+
+    function formatLongDate(iso) {
+        try {
+            var d = new Date(iso.trim() + "T12:00:00");
+            return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        } catch (e) { return iso; }
+    }
+
+    var cfgAnim = true, cfgSym = "°C", cfgDayIdx = 0;
+
+    function buildHourlyFromJson(allRaw) {
+        try {
+            var loadingBox = document.getElementById("loadingBox");
+            var grid = document.getElementById("hourlyGrid");
+            if (!allRaw) {
+                loadingBox.innerHTML = "<div>Aucune donnée météo en cache</div>";
+                return;
+            }
+            var om = JSON.parse(allRaw);
+            var h = om.hourly;
+            var start = cfgDayIdx * 24;
+            var end = Math.min(start + 24, h.time.length);
+            if (start >= h.time.length) return;
+
+            var dayIso = (itemAt(h.time, start) || "").slice(0, 10);
+            document.getElementById("dateTitle").textContent = formatLongDate(dayIso);
+
+            var htmlBuf = "";
+            for (var idx = start; idx < end; idx++) {
+                var hr = (itemAt(h.time, idx) || "").slice(11, 16);
+                var tmp = itemAt(h.temperature_2m, idx);
+                var isD = itemAt(h.is_day, idx) === 1;
+                var ic = mapOMCodeToIcon(itemAt(h.weather_code, idx), isD);
+                htmlBuf += '<div class="hour-cell">' +
+                    '<div class="hour-time" style="color:' + (isD ? '#FFFFFF' : '#90A4AE') + '">' + hr + '</div>' +
+                    '<div class="hour-icon">' + buildWeatherSvg(ic, cfgAnim) + '</div>' +
+                    '<div class="hour-temp">' + tmp + cfgSym + '</div>' +
+                    '<div class="hour-desc">' + ic.replace(/_day|_night/g, "").replace(/_/g, " ") + '</div>' +
+                    '</div>';
+            }
+            grid.innerHTML = htmlBuf;
+            loadingBox.style.display = "none";
+            grid.style.display = "grid";
+        } catch (e) {
+            document.getElementById("loadingBox").innerHTML = "<div>Erreur lecture météo</div>";
+        }
+    }
+
+    function onAndroidDataChanged(fileName, value) {
+        if (fileName === "OMWeather_DayAllForecast.txt") {
+            buildHourlyFromJson(value);
+        }
+    }
+
+    function initDetail() {
+        cfgDayIdx = (window.AndroidBridge && window.AndroidBridge.getSelectedWeatherDay) ? window.AndroidBridge.getSelectedWeatherDay() : 0;
+        cfgAnim = getSaf("Weather_AnimatedDetail.txt", "1") === "1";
+        var units = getSaf("OMWeather_Units.txt", "metric");
+        cfgSym = (units === "metric") ? "°C" : "°F";
+        var city = getSaf("OMWeather_City.txt", "--");
+        var country = getSaf("OMWeather_Country.txt", "--");
+        document.getElementById("citySub").textContent = city + " , " + country;
+
+        if (window.AndroidBridge && window.AndroidBridge.getDataAsync) {
+            window.AndroidBridge.getDataAsync("OMWeather_DayAllForecast.txt", "");
+        } else {
+            setTimeout(function() {
+                buildHourlyFromJson(getSaf("OMWeather_DayAllForecast.txt", ""));
+            }, 40);
+        }
+    }
+
+    setTimeout(initDetail, 20);
+</script>
+</body>
+</html>

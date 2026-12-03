@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: transparent; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: sans-serif;
+  }
+  #pickBtn {
+    padding: 8px 12px; border-radius: 10px;
+    background: rgba(20, 26, 36, 0.85); color: #00E5FF;
+    border: 1px dashed #00E5FF; font-size: 12px; font-weight: bold; cursor: pointer;
+  }
+  #preview {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: 10px; display: none; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <input type="file" id="fileInput" accept="image/*" style="display:none">
+  <div id="pickBtn" onclick="document.getElementById('fileInput').click()">🖼️ Choisir image</div>
+  <img id="preview" onclick="document.getElementById('fileInput').click()">
+
+<script>
+  const itemId = new URLSearchParams(location.search).get("id") || (location.pathname.split('/').pop() || "default");
+  const key = "panel_img_" + itemId + ".txt";
+  const imgEl = document.getElementById('preview');
+  const btnEl = document.getElementById('pickBtn');
+
+  function showImage(dataUrl) {
+    if (!dataUrl) return;
+    imgEl.src = dataUrl;
+    imgEl.style.display = 'block';
+    btnEl.style.display = 'none';
+  }
+
+  function onAndroidDataChanged(fileName, value) {
+    if (fileName === key && value && value !== "NOT_FOUND") showImage(value);
+  }
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const tempImg = new Image();
+      tempImg.onload = () => {
+        const maxSide = 600;
+        const scale = Math.min(1, maxSide / Math.max(tempImg.width, tempImg.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(tempImg.width * scale);
+        c.height = Math.round(tempImg.height * scale);
+        c.getContext('2d').drawImage(tempImg, 0, 0, c.width, c.height);
+        const compressed = c.toDataURL('image/png');
+        showImage(compressed);
+        window.AndroidBridge?.saveData(key, compressed);
+      };
+      tempImg.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  if (window.AndroidBridge?.getDataAsync) {
+    window.AndroidBridge.getDataAsync(key, "NOT_FOUND");
+  }
+</script>
+</body>
+</html>

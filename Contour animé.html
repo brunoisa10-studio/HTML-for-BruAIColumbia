@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; pointer-events: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: transparent; overflow: hidden;
+  }
+  svg {
+    position: fixed;
+    inset: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    overflow: visible;
+  }
+  .base-border {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 2;
+  }
+  .glow-dot {
+    fill: none;
+    stroke: #00E5FF;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 4 96;
+    filter: drop-shadow(0 0 6px #00E5FF);
+    animation: orbit 4s linear infinite;
+  }
+  @keyframes orbit {
+    0%   { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+  <svg>
+    <rect class="base-border" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="18" ry="18" pathLength="100" />
+    <rect class="glow-dot" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="18" ry="18" pathLength="100" />
+  </svg>
+</body>
+</html>

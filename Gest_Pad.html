@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestes Pad</title>
+<style>
+  * { box-sizing: border-box; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    font-family: sans-serif; color: #fff;
+    background: rgba(10, 14, 20, 0.72); border-radius: 14px; overflow: hidden;
+  }
+  canvas#pad {
+    width: 100%; height: 100%; display: block; touch-action: none;
+  }
+  .hud-top {
+    position: absolute; top: 8px; left: 10px; right: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    pointer-events: none;
+  }
+  .badge {
+    font-size: 11px; font-weight: bold; color: rgba(255,255,255,0.65);
+    background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px; padding: 4px 8px;
+  }
+  .reload-btn {
+    pointer-events: auto; cursor: pointer; font-size: 12px; color: #00E5FF;
+    background: rgba(0,0,0,0.55); border: 1px solid rgba(0,229,255,0.4);
+    border-radius: 10px; padding: 4px 8px;
+  }
+  .status-banner {
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    padding: 6px 14px; border-radius: 12px; font-size: 13px; font-weight: bold;
+    background: rgba(0,0,0,0.82); border: 1px solid #00E5FF; color: #00E5FF;
+    opacity: 0; transition: opacity 0.2s ease; pointer-events: none; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="pad"></canvas>
+
+<div class="hud-top">
+  <span class="badge" id="countBadge">✍️ 0 geste</span>
+  <span class="reload-btn" onclick="loadAllGestures()">🔄</span>
+</div>
+
+<div class="status-banner" id="statusBanner"></div>
+
+<script>
+  let points = [];
+  let isDrawing = false;
+  let gesturesMap = {};
+  let clearTimer = null;
+
+  const canvas = document.getElementById('pad');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      redraw();
+    }
+  }
+  window.addEventListener('resize', resizeCanvas);
+  setTimeout(resizeCanvas, 80);
+
+  function redraw(strokeColor = '#00E5FF') {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (points.length < 2) return;
+    ctx.strokeStyle = strokeColor;
+    ctx.shadowColor = strokeColor;
+    ctx.shadowBlur = 10;
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    const first = points.at(0);
+    ctx.moveTo(first.x, first.y);
+    for (let i = 1; i < points.length; i++) {
+      const pt = points.at(i);
+      ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  function showStatus(text, color = '#00E5FF') {
+    const el = document.getElementById('statusBanner');
+    el.textContent = text;
+    el.style.color = color;
+    el.style.borderColor = color;
+    el.style.opacity = '1';
+    clearTimeout(clearTimer);
+    clearTimer = setTimeout(() => {
+      el.style.opacity = '0';
+      points = [];
+      redraw();
+    }, 850);
+  }
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const touch = e.touches ? e.touches.at(0) : e;
+    return { x: touch.clientX - rect.left, y: touch.clientY - rect.top, timestamp: Date.now() };
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    clearTimeout(clearTimer);
+    document.getElementById('statusBanner').style.opacity = '0';
+    isDrawing = true;
+    points = [getPos(e)];
+    redraw('#00E5FF');
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!isDrawing) return;
+    points.push(getPos(e));
+    redraw('#00E5FF');
+  });
+
+  canvas.addEventListener('pointerup', () => {
+    if (!isDrawing) return;
+    isDrawing = false;
+    evaluateGesture();
+  });
+
+  canvas.addEventListener('pointercancel', () => {
+    isDrawing = false;
+    points = [];
+    redraw();
+  });
+
+  function evaluateGesture() {
+    if (points.length < 6) {
+      points = [];
+      redraw();
+      return;
+    }
+    const storedList = Object.values(gesturesMap);
+    if (storedList.length === 0) {
+      redraw('#FF6B6B');
+      showStatus("Aucun geste configuré", "#FF6B6B");
+      return;
+    }
+    if (!window.AndroidBridge?.recognizeGestureJson) return;
+
+    try {
+      const rawRes = window.AndroidBridge.recognizeGestureJson(
+        JSON.stringify(points),
+        JSON.stringify(storedList)
+      );
+      const res = JSON.parse(rawRes || '{"matched":false}');
+      if (res.matched) {
+        redraw('#2ECC71');
+        showStatus(`✓ ${res.name} (${res.score}%)`, '#2ECC71');
+        if (res.actionId === 'SCRIPT' && res.actionData) {
+          if (res.actionData.startsWith('/')) window.location.href = 'file://' + res.actionData;
+          else window.location.href = 'file:///android_asset/' + res.actionData;
+        } else if (res.actionId) {
+          window.AndroidBridge.executeGestureAction(res.actionId, res.actionData || '');
+        }
+      } else {
+        redraw('#FF6B6B');
+        showStatus("✗ Geste non reconnu", "#FF6B6B");
+      }
+    } catch (e) {
+      points = [];
+      redraw();
+    }
+  }
+
+  function updateBadge() {
+    const n = Object.keys(gesturesMap).length;
+    document.getElementById('countBadge').textContent = `✍️ ${n} geste${n > 1 ? 's' : ''}`;
+  }
+
+  function loadAllGestures() {
+    if (!window.AndroidBridge?.listSafFiles) return;
+    try {
+      const files = JSON.parse(window.AndroidBridge.listSafFiles("Gestures_") || "[]").filter(f => f.endsWith(".txt"));
+      Object.keys(gesturesMap).forEach(k => { if (!files.includes(k)) delete gesturesMap[k]; });
+      updateBadge();
+      files.forEach(f => window.AndroidBridge.getDataAsync(f, ""));
+    } catch (_) {}
+  }
+
+  function onAndroidDataChanged(fileName, value) {
+    if (fileName.startsWith("Gestures_") && value) {
+      try {
+        const parsed = JSON.parse(value);
+        parsed.fileName = fileName;
+        gesturesMap[fileName] = parsed;
+        updateBadge();
+      } catch (_) {}
+    }
+  }
+
+  loadAllGestures();
+  setInterval(loadAllGestures, 8000);
+</script>
+</body>
+</html>
