@@ -5,83 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1">
     <style>
         body
-    {
-        margin: 0;
-        text-align:center;
-        font-family:sans-serif;
-        /* 🌟 FOND BLANC PUR ET ÉCRITURE FONCÉE TRÈS LISIBLE */
-        background-color: #FFFFFF !important;
-        color: #1A1A1A !important;
-    }
-
-
-    div#titleBar
-    {
-        background:#2ecc71;
-        text-align: left;
-        padding: 15px 10px 10px 10px;
-        color: white;
-        font-size: 125%;
-        position: fixed;
-        width: 100%;
-        height: 30px;
-    }
-    a.button
-    {
-        text-decoration: none;
-        padding-left: 5px;
-    }
-    span#title
-    {
-        margin-left: 30px;
-    }
-    div#settings{
-        padding-top: 55px;
-        text-align: left;
-    }
-    div.setting
-    {
-        padding:5px;
-    }
-    div.separator
-    {
-        margin-top:5px;
-        border-top:1px solid grey;
-    }
-    input, select.opac
-    {
-        float: right;
-    }
-    input[type="color"]
-    {
-        border:none;
-        width:40px;
-        height:20px;
-        background:white;
-    }
-    select.opac
-    {
-        background: #252525;
-        color: #00FFFF;
-        border: none;
-        padding: 2px;
-        border-radius: 4px;
-        font-weight: bold;
-        margin-right: 8px;
-    }
-    @media screen and (-webkit-min-device-pixel-ratio:0) {
-        /* webkit specific CSS */
-        input[type="color"]{ height:28px; }
-    }
-    td.option
-    {
-        width: 100%;
-    }
+        {
+            margin: 0;
+            text-align:center;
+            font-family:sans-serif;
+            background-color: #FFFFFF !important;
+            color: #1A1A1A !important;
+        }
+        div#titleBar
+        {
+            background:#2ecc71;
+            text-align: left;
+            padding: 15px 10px 10px 10px;
+            color: white;
+            font-size: 125%;
+            position: fixed;
+            width: 100%;
+            height: 30px;
+        }
+        a.button
+        {
+            text-decoration: none;
+            padding-left: 5px;
+        }
+        span#title
+        {
+            margin-left: 30px;
+        }
+        div#settings{
+            padding-top: 55px;
+            text-align: left;
+        }
+        div.setting
+        {
+            padding:5px;
+        }
+        div.separator
+        {
+            margin-top:5px;
+            border-top:1px solid grey;
+        }
+        input, select.opac
+        {
+            float: right;
+        }
+        input[type="color"]
+        {
+            border:none;
+            width:40px;
+            height:20px;
+            background:white;
+        }
+        select.opac
+        {
+            background: #252525;
+            color: #00FFFF;
+            border: none;
+            padding: 2px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        @media screen and (-webkit-min-device-pixel-ratio:0) {
+            input[type="color"]{ height:28px; }
+        }
+        td.option
+        {
+            width: 100%;
+        }
     </style>
 </head>
 <body onload="start()">
 <div id="titleBar">
-    <a href="./polar-clock.html" class="button">
+    <a href="./New polar-clock.html" class="button">
         <svg id="back" width="18" height="19">
             <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"  fill="#ffffff"/>
         </svg>
@@ -167,20 +163,17 @@
                 <td><select id="op_5" onchange="applyOp(5)" class="opac"><option value="FF">100%</option><option value="CC">80%</option><option value="80">50%</option><option value="40">25%</option></select></td>
                 <td><input type="color" id="monthsColor" onchange="colorChanged(5, this.value)"/></td>
             </tr>
-            <tr><td id="backgroundString" class="option">Background</td><td><select id="op_bg" onchange="applySystemOp('bg')" class="opac"><option value="FF">100%</option><option value="CC">80%</option><option value="80">50%</option><option value="40">25%</option></select></td><td><input type="color" id="bgColor" onchange="bgColorChanged(this.value)"/></td></tr>
+            <tr><td id="backgroundString" class="option">Background</td><td><select id="op_bg" onchange="applySystemOp('bg')" class="opac"><option value="FF">100%</option><option value="CC">80%</option><option value="80">50%</option><option value="40">25%</option><option value="00">0%</option></select></td><td><input type="color" id="bgColor" onchange="bgColorChanged(this.value)"/></td></tr>
             <tr><td id="fontColorString" class="option">Font</td><td><select id="op_font" onchange="applySystemOp('font')" class="opac"><option value="FF">100%</option><option value="CC">80%</option><option value="80">50%</option><option value="40">25%</option></select></td><td><input type="color" id="fontColor" onchange="fontColorChanged(this.value)"/></td></tr>
-            <tr><td id="fontBorderString" class="option">Font border</td><td><select id="op_border" onchange="applySystemOp('border')" class="opac"><option value="FF">100%</option><option value="CC">80%</option><option value="80">50%</option><option value="40">25%</option></select></td><td><input type="color" id="fontBorderColor" onchange="fontBorderColorChanged(this.value)"/></td></tr>
+            <tr><td id="fontBorderString" class="option">Font border</td><td><select id="op_border" onchange="applySystemOp('border')" class="opac"><option value="FF">100%</option><option value="CC">80%</option><option value="80">50%</option><option value="40">25%</option><option value="00">0%</option></select></td><td><input type="color" id="fontBorderColor" onchange="fontBorderColorChanged(this.value)"/></td></tr>
             <tr><td id="titleBarString" class="option">Title bar</td><td><select id="op_tbar" onchange="applySystemOp('tbar')" class="opac"><option value="FF">100%</option><option value="CC">80%</option><option value="80">50%</option><option value="40">25%</option></select></td><td><input type="color" id="titleBarColor" onchange="titleBarColorChanged(this.value)"/></td></tr>
             <tr><td id="titleString" class="option">Title</td><td><select id="op_title" onchange="applySystemOp('title')" class="opac"><option value="FF">100%</option><option value="CC">80%</option><option value="80">50%</option><option value="40">25%</option></select></td><td><input type="color" id="titleColor" onchange="titleColorChanged(this.value)"/></td></tr>
             <tr><td id="hideTitleString" class="option">Hide title in main screen</td><td><input type="checkbox" id="hideTitle" onchange="hideTitleChanged()"/></td></tr>
         </table><button id="resetColors" onclick="resetColors()">Reset colors</button>
     </div>
 
-    <!-- 🌟 MOD BRUNO : On utilise "display: none;" pour cacher la zone à l'écran sans toucher au code d'origine ! -->
-    <!
-        <div style="display: yes;">
-
-<div class="separator"></div>
+    <div>
+        <div class="separator"></div>
         <div class="setting"><i><span id="firstDayString">First day of week</span></i></div>
         <div class="setting">
             <span id="sundayString">Sunday</span> <input type="radio" id="sundayCheck" name="fd" onchange="firstDayChanged(false)"/><br>
@@ -300,47 +293,41 @@
 
     function translate()
     {
-        if(lang == "eu") { document.title = "Ezarpenak"; document.getElementById("title").innerHTML = "Ezarpenak"; document.getElementById("colorsString").innerHTML = "Koloreak"; document.getElementById("secondsString").innerHTML = "Segunduak"; document.getElementById("minutesString").innerHTML = "Minutuak"; document.getElementById("hoursString").innerHTML = "Orduak"; document.getElementById("weekDaysString").innerHTML = "Astearen egunak"; document.getElementById("monthDaysString").innerHTML = "Hilabetearen egunak"; document.getElementById("monthsString").innerHTML = "Hilabeteak"; document.getElementById("firstDayString").innerHTML = "Astearen lehen eguna"; document.getElementById("sundayString").innerHTML = "Igandea"; document.getElementById("mondayString").innerHTML = "Astelehena"; document.getElementById("datePositionString").innerHTML = "Dataren kokapena"; document.getElementById("inTheClockString").innerHTML = "Erlojuan"; document.getElementById("underTheClockString").innerHTML = "Erlojuaren azpian"; document.getElementById("resetColors").innerHTML = "Koloreak berrezarri"; document.getElementById("langString").innerHTML = "Hizkuntza : Euskera"; document.getElementById("langs").innerHTML = "Euskera"; document.getElementById("langs").innerHTML = "Frantsesa"; document.getElementById("langs").innerHTML = "Ingelesa"; document.getElementById("langs").innerHTML = "Gaztelera"; document.getElementById("langs").innerHTML = "Alemana"; document.getElementById("fontString").innerHTML = "Letra"; document.getElementById("sizeString").innerHTML = "Neurria"; document.getElementById("backgroundString").innerHTML = "Atzeko planoa"; document.getElementById("fontColorString").innerHTML = "Letra"; document.getElementById("fontBorderString").innerHTML = "Letren ertza"; document.getElementById("titleBarString").innerHTML = "Izenburuaren barra"; document.getElementById("titleString").innerHTML = "Izenbura"; document.getElementById("hideTitleString").innerHTML = "Ezkutatu izenburuaren barra"; }
-        if(lang == "es") { document.title = "Configuración"; document.getElementById("title").innerHTML = "Configuración"; document.getElementById("colorsString").innerHTML = "Colores"; document.getElementById("secondsString").innerHTML = "Segundos"; document.getElementById("minutesString").innerHTML = "Minutos"; document.getElementById("hoursString").innerHTML = "Horas"; document.getElementById("weekDaysString").innerHTML = "Días de la semana"; document.getElementById("monthDaysString").innerHTML = "Días del mes"; document.getElementById("monthsString").innerHTML = "Meses"; document.getElementById("firstDayString").innerHTML = "Primer día de la semana"; document.getElementById("sundayString").innerHTML = "Domingo"; document.getElementById("mondayString").innerHTML = "Lunes"; document.getElementById("datePositionString").innerHTML = "Ubicación de la fecha"; document.getElementById("inTheClockString").innerHTML = "En el reloj"; document.getElementById("underTheClockString").innerHTML = "Debajo del reloj"; document.getElementById("resetColors").innerHTML = "Restablecer colores"; document.getElementById("langString").innerHTML = "Idioma : Español"; document.getElementById("langs").innerHTML = "Euskera"; document.getElementById("langs").innerHTML = "Frances"; document.getElementById("langs").innerHTML = "Ingles"; document.getElementById("langs").innerHTML = "Castellano"; document.getElementById("langs").innerHTML = "Alemán"; document.getElementById("fontString").innerHTML = "Fuente"; document.getElementById("sizeString").innerHTML = "Tamaño"; document.getElementById("backgroundString").innerHTML = "Fondo"; document.getElementById("fontColorString").innerHTML = "Letra"; document.getElementById("fontBorderString").innerHTML = "Borde de la letra"; document.getElementById("titleBarString").innerHTML = "Barre de titre"; document.getElementById("titleString").innerHTML = "Título"; document.getElementById("hideTitleString").innerHTML = "Ocultar barra de título"; }
-        if(lang == "fr") { document.title = "Paramètres"; document.getElementById("title").innerHTML = "Paramètres"; document.getElementById("colorsString").innerHTML = "Couleurs"; document.getElementById("secondsString").innerHTML = "Secondes"; document.getElementById("minutesString").innerHTML = "Minutes"; document.getElementById("hoursString").innerHTML = "Heures"; document.getElementById("weekDaysString").innerHTML = "Jours de la semaine"; document.getElementById("monthDaysString").innerHTML = "Jours du mois"; document.getElementById("monthsString").innerHTML = "Mois"; document.getElementById("firstDayString").innerHTML = "Premier jour de la semaine"; document.getElementById("sundayString").innerHTML = "Dimanche"; document.getElementById("mondayString").innerHTML = "Lundi"; document.getElementById("datePositionString").innerHTML = "Position de la date"; document.getElementById("inTheClockString").innerHTML = "Dans l'horloge"; document.getElementById("underTheClockString").innerHTML = "Sous l'horloge"; document.getElementById("resetColors").innerHTML = "Réinitialiser les couleurs"; document.getElementById("langString").innerHTML = "Langue : Français"; document.getElementById("langs").innerHTML = "Basque"; document.getElementById("langs").innerHTML = "Français"; document.getElementById("langs").innerHTML = "Anglais"; document.getElementById("langs").innerHTML = "Espagnol"; document.getElementById("langs").innerHTML = "Allemand"; document.getElementById("fontString").innerHTML = "Fonte"; document.getElementById("sizeString").innerHTML = "Taille"; document.getElementById("backgroundString").innerHTML = "Fond"; document.getElementById("fontColorString").innerHTML = "Fonte"; document.getElementById("fontBorderString").innerHTML = "Bord de la fonte"; document.getElementById("titleBarString").innerHTML = "Barre de titre"; document.getElementById("titleString").innerHTML = "Titre"; document.getElementById("hideTitleString").innerHTML = "Masquer la barre de titre"; }
-        if(lang == "en") { document.title = "Settings"; document.getElementById("title").innerHTML = "Settings"; document.getElementById("colorsString").innerHTML = "Colors"; document.getElementById("secondsString").innerHTML = "Colors"; document.getElementById("minutesString").innerHTML = "Minutes"; document.getElementById("hoursString").innerHTML = "Hours"; document.getElementById("weekDaysString").innerHTML = "Week days"; document.getElementById("monthDaysString").innerHTML = "Month days"; document.getElementById("monthsString").innerHTML = "Months"; document.getElementById("firstDayString").innerHTML = "First day of week"; document.getElementById("sundayString").innerHTML = "Sunday"; document.getElementById("mondayString").innerHTML = "Monday"; document.getElementById("datePositionString").innerHTML = "Date position"; document.getElementById("inTheClockString").innerHTML = "In the clock"; document.getElementById("underTheClockString").innerHTML = "Under the clock"; document.getElementById("resetColors").innerHTML = "Reset colors"; document.getElementById("langString").innerHTML = "Language : English"; document.getElementById("langs").innerHTML = "Basque"; document.getElementById("langs").innerHTML = "French"; document.getElementById("langs").innerHTML = "English"; document.getElementById("langs").innerHTML = "Spanish"; document.getElementById("langs").innerHTML = "German"; document.getElementById("fontString").innerHTML = "Font"; document.getElementById("sizeString").innerHTML = "Size"; document.getElementById("backgroundString").innerHTML = "Background"; document.getElementById("fontColorString").innerHTML = "Font"; document.getElementById("fontBorderString").innerHTML = "Font border"; document.getElementById("titleBarString").innerHTML = "Title bar"; document.getElementById("titleString").innerHTML = "Title"; document.getElementById("hideTitleString").innerHTML = "Hide title in main screen"; }
-        if(lang == "de") { document.title = "Einstellungen"; document.getElementById("title").innerHTML = "Einstellungen"; document.getElementById("colorsString").innerHTML = "Farben"; document.getElementById("secondsString").innerHTML = "Sekunden"; document.getElementById("minutesString").innerHTML = "Minuten"; document.getElementById("hoursString").innerHTML = "Stunden"; document.getElementById("weekDaysString").innerHTML = "Wochentage"; document.getElementById("monthDaysString").innerHTML = "Tage"; document.getElementById("monthsString").innerHTML = "Monate"; document.getElementById("firstDayString").innerHTML = "Erster Wochentag"; document.getElementById("sundayString").innerHTML = "Sonntag"; document.getElementById("mondayString").innerHTML = "Montag"; document.getElementById("datePositionString").innerHTML = "Position des Datums"; document.getElementById("inTheClockString").innerHTML = "Innerhalb der Uhr"; document.getElementById("underTheClockString").innerHTML = "Unter der Uhr"; document.getElementById("resetColors").innerHTML = "Farben zurücksetzen"; document.getElementById("langString").innerHTML = "Sprache : Deutsch"; document.getElementById("langs").innerHTML = "Baskisch"; document.getElementById("langs").innerHTML = "Französisch"; document.getElementById("langs").innerHTML = "Englisch"; document.getElementById("langs").innerHTML = "Spanisch"; document.getElementById("langs").innerHTML = "Deutsch"; document.getElementById("fontString").innerHTML = "Schriftart"; document.getElementById("sizeString").innerHTML = "Größe"; document.getElementById("backgroundString").innerHTML = "Hintergrund"; document.getElementById("fontColorString").innerHTML = "Schrift"; document.getElementById("fontBorderString").innerHTML = "Schriftrand"; document.getElementById("titleBarString").innerHTML = "Titelzeile"; document.getElementById("titleString").innerHTML = "Titel"; document.getElementById("hideTitleString").innerHTML = "Titelzeile auf der Hauptseite ausblenden"; }
-    }
-    function langChanged() { lang = document.getElementById("langs").value; saveLang(); translate(); }
-    function saveLang() { localStorage["lang"] = lang; }
-    function loadLang() { if(localStorage.getItem("lang") != null) { lang = localStorage.getItem("lang"); } else { lang = navigator.language.substring(0, 2); } document.getElementById("langs").value = lang; }
-    function fontSizeChanged() { fs = document.getElementById("fontSize").value; saveFontSize(); }
-    function saveFontSize() { localStorage["fs"] = fs; }
-    function loadFontSize() { if(localStorage.getItem("fs") != null) { fs = localStorage.getItem("fs"); } else fs = 20; document.getElementById("fontSize").value = fs; }
-
-    /* 🌟 LES 3 SEULES COMMANDES VOLANT COMPLÈTEMENT ISOLÉES ET INVISIBLES POUR LE RESTE DU FICHIER */
-    function saveVolPrefs() {
-        localStorage["volantSeconds"] = document.getElementById("volSec").checked;
-        localStorage["volantMinutes"] = document.getElementById("volMin").checked;
-        localStorage["volantHours"] = document.getElementById("volHor").checked;
-    }
-    function loadVolPrefs() {
-        document.getElementById("volSec").checked = (localStorage.getItem("volantSeconds") === "true");
-        document.getElementById("volMin").checked = (localStorage.getItem("volantMinutes") === "true");
-        document.getElementById("volHor").checked = (localStorage.getItem("volantHours") === "true");
-    }
-
-    function start() { loadLang(); translate(); loadColors(); loadFirstDay(); loadDatePosition(); loadHideTitle(); loadFontSize(); loadVolPrefs(); checkAndroidVersion(); }
-    function goBack() { window.location.href = "./polar-clock.html"; }
-    // 🌟 REPARÉ PAR HOUSTON : Correction du crash .split() sur le tableau navigator
-    function checkAndroidVersion() {
-        if((/Android\s+([\d\.]+)/).test(window.navigator.userAgent)) {
-            var match = window.navigator.userAgent.match(/Android\s+([\d\.]+)顶/);
-            if (match && match[1]) {
-                // On fait le split sur match[1] qui est du VRAI texte, plus de bug !
-                if(match[1].split(".").join("").substring(0, 2) < 44) {
-                    console.log(window.navigator.userAgent.match(/Android\s+([\d\.]+)/));
-                    var colorinputs = document.querySelectorAll("input[type=color]");
-                    for(var x = 0; x < colorinputs.length; x++) colorinputs[x].style.width = "100px";
-                }
-            }
-        }
-    }
+        if(lang == "eu") { document.title = "Ezarpenak"; document.getElementById("title").innerHTML = "Ezarpenak"; document.getElementById("colorsString").innerHTML = "Koloreak"; document.getElementById("secondsString").innerHTML = "Segunduak"; document.getElementById("minutesString").innerHTML = "Minutuak"; document.getElementById("hoursString").innerHTML = "Orduak"; document.getElementById("weekDaysString").innerHTML = "Astearen egunak"; document.getElementById("monthDaysString").innerHTML = "Hilabetearen egunak"; document.getElementById("monthsString").innerHTML = "Hilabeteak"; document.getElementById("firstDayString").innerHTML = "Astearen lehen eguna"; document.getElementById("sundayString").innerHTML = "Igandea"; document.getElementById("mondayString").innerHTML = "Astelehena"; document.getElementById("datePositionString").innerHTML = "Dataren kokapena"; document.getElementById("inTheClockString").innerHTML = "Erlojuan"; document.getElementById("underTheClockString").innerHTML = "Erlojuaren azpian"; document.getElementById("resetColors").innerHTML = "Koloreak berrezarri"; document.getElementById("langString").innerHTML = "Hizkuntza : Euskera"; document.getElementById("fontString").innerHTML = "Letra"; document.getElementById("sizeString").innerHTML = "Neurria"; document.getElementById("backgroundString").innerHTML = "Atzeko planoa"; document.getElementById("fontColorString").innerHTML = "Letra"; document.getElementById("fontBorderString").innerHTML = "Letren ertza"; document.getElementById("titleBarString").innerHTML = "Izenburuaren barra"; document.getElementById("titleString").innerHTML = "Izenbura"; document.getElementById("hideTitleString").innerHTML = "Ezkutatu izenburuaren barra"; }
+if(lang == "es") { document.title = "Configuración"; document.getElementById("title").innerHTML = "Configuración"; document.getElementById("colorsString").innerHTML = "Colores"; document.getElementById("secondsString").innerHTML = "Segundos"; document.getElementById("minutesString").innerHTML = "Minutos"; document.getElementById("hoursString").innerHTML = "Horas"; document.getElementById("weekDaysString").innerHTML = "Días de la semana"; document.getElementById("monthDaysString").innerHTML = "Días del mes"; document.getElementById("monthsString").innerHTML = "Meses"; document.getElementById("firstDayString").innerHTML = "Primer día de la semana"; document.getElementById("sundayString").innerHTML = "Domingo"; document.getElementById("mondayString").innerHTML = "Lunes"; document.getElementById("datePositionString").innerHTML = "Ubicación de la fecha"; document.getElementById("inTheClockString").innerHTML = "En el reloj"; document.getElementById("underTheClockString").innerHTML = "Debajo del reloj"; document.getElementById("resetColors").innerHTML = "Restablecer colores"; document.getElementById("langString").innerHTML = "Idioma : Español"; document.getElementById("fontString").innerHTML = "Fuente"; document.getElementById("sizeString").innerHTML = "Tamaño"; document.getElementById("backgroundString").innerHTML = "Fondo"; document.getElementById("fontColorString").innerHTML = "Letra"; document.getElementById("fontBorderString").innerHTML = "Borde de la letra"; document.getElementById("titleBarString").innerHTML = "Barre de titre"; document.getElementById("titleString").innerHTML = "Título"; document.getElementById("hideTitleString").innerHTML = "Ocultar barra de título"; }
+if(lang == "fr") { document.title = "Paramètres"; document.getElementById("title").innerHTML = "Paramètres"; document.getElementById("colorsString").innerHTML = "Couleurs"; document.getElementById("secondsString").innerHTML = "Secondes"; document.getElementById("minutesString").innerHTML = "Minutes"; document.getElementById("hoursString").innerHTML = "Heures"; document.getElementById("weekDaysString").innerHTML = "Jours de la semaine"; document.getElementById("monthDaysString").innerHTML = "Jours du mois"; document.getElementById("monthsString").innerHTML = "Mois"; document.getElementById("firstDayString").innerHTML = "Premier jour de la semaine"; document.getElementById("sundayString").innerHTML = "Dimanche"; document.getElementById("mondayString").innerHTML = "Lundi"; document.getElementById("datePositionString").innerHTML = "Position de la date"; document.getElementById("inTheClockString").innerHTML = "Dans l'horloge"; document.getElementById("underTheClockString").innerHTML = "Sous l'horloge"; document.getElementById("resetColors").innerHTML = "Réinitialiser les couleurs"; document.getElementById("langString").innerHTML = "Langue : Français"; document.getElementById("fontString").innerHTML = "Fonte"; document.getElementById("sizeString").innerHTML = "Taille"; document.getElementById("backgroundString").innerHTML = "Fond"; document.getElementById("fontColorString").innerHTML = "Fonte"; document.getElementById("fontBorderString").innerHTML = "Bord de la fonte"; document.getElementById("titleBarString").innerHTML = "Barre de titre"; document.getElementById("titleString").innerHTML = "Titre"; document.getElementById("hideTitleString").innerHTML = "Masquer la barre de titre"; }
+if(lang == "en") { document.title = "Settings"; document.getElementById("title").innerHTML = "Settings"; document.getElementById("colorsString").innerHTML = "Colors"; document.getElementById("secondsString").innerHTML = "Seconds"; document.getElementById("minutesString").innerHTML = "Minutes"; document.getElementById("hoursString").innerHTML = "Hours"; document.getElementById("weekDaysString").innerHTML = "Week days"; document.getElementById("monthDaysString").innerHTML = "Month days"; document.getElementById("monthsString").innerHTML = "Months"; document.getElementById("firstDayString").innerHTML = "First day of week"; document.getElementById("sundayString").innerHTML = "Sunday"; document.getElementById("mondayString").innerHTML = "Monday"; document.getElementById("datePositionString").innerHTML = "Date position"; document.getElementById("inTheClockString").innerHTML = "In the clock"; document.getElementById("underTheClockString").innerHTML = "Under the clock"; document.getElementById("resetColors").innerHTML = "Reset colors"; document.getElementById("langString").innerHTML = "Language : English"; document.getElementById("fontString").innerHTML = "Font"; document.getElementById("sizeString").innerHTML = "Size"; document.getElementById("backgroundString").innerHTML = "Background"; document.getElementById("fontColorString").innerHTML = "Font"; document.getElementById("fontBorderString").innerHTML = "Font border"; document.getElementById("titleBarString").innerHTML = "Title bar"; document.getElementById("titleString").innerHTML = "Title"; document.getElementById("hideTitleString").innerHTML = "Hide title in main screen"; }
+if(lang == "de") { document.title = "Einstellungen"; document.getElementById("title").innerHTML = "Einstellungen"; document.getElementById("colorsString").innerHTML = "Farben"; document.getElementById("secondsString").innerHTML = "Sekunden"; document.getElementById("minutesString").innerHTML = "Minuten"; document.getElementById("hoursString").innerHTML = "Stunden"; document.getElementById("weekDaysString").innerHTML = "Wochentage"; document.getElementById("monthDaysString").innerHTML = "Tage"; document.getElementById("monthsString").innerHTML = "Monate"; document.getElementById("firstDayString").innerHTML = "Erster Wochentag"; document.getElementById("sundayString").innerHTML = "Sonntag"; document.getElementById("mondayString").innerHTML = "Montag"; document.getElementById("datePositionString").innerHTML = "Position des Datums"; document.getElementById("inTheClockString").innerHTML = "Innerhalb der Uhr"; document.getElementById("underTheClockString").innerHTML = "Unter der Uhr"; document.getElementById("resetColors").innerHTML = "Farben zurücksetzen"; document.getElementById("langString").innerHTML = "Sprache : Deutsch"; document.getElementById("fontString").innerHTML = "Schriftart"; document.getElementById("sizeString").innerHTML = "Größe"; document.getElementById("backgroundString").innerHTML = "Hintergrund"; document.getElementById("fontColorString").innerHTML = "Schrift"; document.getElementById("fontBorderString").innerHTML = "Schriftrand"; document.getElementById("titleBarString").innerHTML = "Titelzeile"; document.getElementById("titleString").innerHTML = "Titel"; document.getElementById("hideTitleString").innerHTML = "Titelzeile auf der Hauptseite ausblenden"; }
+}
+function langChanged() { lang = document.getElementById("langs").value; saveLang(); translate(); }
+function saveLang() { localStorage["lang"] = lang; }
+function loadLang() { if(localStorage.getItem("lang") != null) { lang = localStorage.getItem("lang"); } else { lang = navigator.language.substring(0, 2); } document.getElementById("langs").value = lang; }
+function fontSizeChanged() { fs = document.getElementById("fontSize").value; saveFontSize(); }
+function saveFontSize() { localStorage["fs"] = fs; }
+function loadFontSize() { if(localStorage.getItem("fs") != null) { fs = localStorage.getItem("fs"); } else fs = 20; document.getElementById("fontSize").value = fs; }
+function saveVolPrefs() {
+localStorage["volantSeconds"] = document.getElementById("volSec").checked;
+localStorage["volantMinutes"] = document.getElementById("volMin").checked;
+localStorage["volantHours"] = document.getElementById("volHor").checked;
+}
+function loadVolPrefs() {
+document.getElementById("volSec").checked = (localStorage.getItem("volantSeconds") === "true");
+document.getElementById("volMin").checked = (localStorage.getItem("volantMinutes") === "true");
+document.getElementById("volHor").checked = (localStorage.getItem("volantHours") === "true");
+}
+function start() { loadLang(); translate(); loadColors(); loadFirstDay(); loadDatePosition(); loadHideTitle(); loadFontSize(); loadVolPrefs(); checkAndroidVersion(); }
+function goBack() { window.location.href = "./New polar-clock.html"; }
+function checkAndroidVersion() {
+if((/Android\s+([\d.]+)/).test(window.navigator.userAgent)) {
+var match = window.navigator.userAgent.match(/Android\s+([\d.]+)/);
+if (match && match[1]) {
+if(match[1].split(".").join("").substring(0, 2) < 44) {
+var colorinputs = document.querySelectorAll("input[type=color]");
+for(var x = 0; x < colorinputs.length; x++) colorinputs[x].style.width = "100px";
+}
+}
+}
+}
 </script>
 </body>
 </html>

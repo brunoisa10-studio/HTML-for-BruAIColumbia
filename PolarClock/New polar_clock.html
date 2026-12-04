@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Polar clock</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            width: 100%; height: 100%; margin: 0; padding: 0;
+            overflow: hidden; font-family: sans-serif;
+            display: flex; flex-direction: column;
+        }
+        div#titleBar {
+            background: #2ecc71; text-align: left; padding: 8px 10px;
+            color: white; font-size: 16px; z-index: 2; height: 38px;
+            flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+        }
+        span#title { padding-left: 4px; font-weight: bold; }
+        div#displayMenu { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        div#menu {
+            background: white; z-index: 20; position: absolute; top: 38px; right: 8px;
+            border-radius: 6px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); overflow: hidden;
+        }
+        div.menuElement { padding: 12px 16px; width: 170px; text-align: left; font-size: 14px; }
+        a { text-decoration: none; color: black; }
+        #mainContainer {
+            flex: 1; width: 100%; min-height: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 4px; gap: 4px;
+        }
+        #mainContainer.landscape { flex-direction: row; gap: 12px; }
+        #clockWrap { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        canvas#clock { display: block; }
+        div#date { text-align: center; line-height: 1.25; flex-shrink: 0; user-select: none; }
+        span.time { margin-left: -2px; }
+    </style>
+</head>
+<body onload="start()">
+<div id="titleBar">
+    <span id="title">Polar clock</span>
+    <div id="displayMenu">
+        <svg id="displayMenuSvg" width="20" height="20">
+            <circle cx="10" cy="2" r="2" fill="#ffffff"/>
+            <circle cx="10" cy="10" r="2" fill="#ffffff"/>
+            <circle cx="10" cy="18" r="2" fill="#ffffff"/>
+        </svg>
+    </div>
+</div>
+<div id="menu" style="display: none">
+    <a href="./polar-clock_settings.html"><div id="settings" class="menuElement">Settings</div></a>
+    <a href="./polar-clock_about.html"><div id="about" class="menuElement">About</div></a>
+</div>
+<div id="mainContainer">
+    <div id="clockWrap"><canvas id="clock" width="350" height="350"></canvas></div>
+    <div id="date"><br id="sep" /><span id="hours"></span><span id="minutes" class="time"></span><span id="seconds" class="time"></span></div>
+</div>
+<script>
+    var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var colors = ["#2ecc71", "#3498db", "#9b59b6", "#95a5a6", "#e67e22", "#e74c3c"];
+    var bgcolor, fontColor, fontBorderColor, titleBarColor, titleColor, hideTitle;
+    var monday, dateInClock, dateUnderClock, lang, baseFs = 20;
+    var canvas = document.getElementById("clock");
+    var context = canvas.getContext("2d");
+    var x = 175, y = 175, r = 150, fs = 20, logicalSize = 350, timerHandle = null;
+
+    function getCol(idx) { return (colors && colors.length > idx) ? colors[idx] : "#ffffff"; }
+
+    function updateLayout() {
+        var container = document.getElementById("mainContainer");
+        var dateDiv = document.getElementById("date");
+        var cw = container.clientWidth || window.innerWidth || 300;
+        var ch = container.clientHeight || window.innerHeight || 300;
+        var isLandscapeBox = (cw > ch * 1.15) && (cw >= 220);
+
+        if (isLandscapeBox && dateUnderClock) container.classList.add("landscape");
+        else container.classList.remove("landscape");
+        dateDiv.style.display = dateUnderClock ? "block" : "none";
+
+        var availW = cw - 10;
+        var availH = ch - 12;
+        var clockSize;
+
+        if (!dateUnderClock) {
+            clockSize = Math.min(availW, availH);
+        } else if (isLandscapeBox) {
+            clockSize = Math.min(availH, availW * 0.56);
+            dateDiv.style.fontSize = Math.max(11, Math.min(26, Math.round(clockSize * 0.11))) + "px";
+        } else {
+            var approxSize = Math.min(availW, availH * 0.70);
+            dateDiv.style.fontSize = Math.max(11, Math.min(22, Math.round(approxSize * 0.08))) + "px";
+            var realDateH = dateDiv.offsetHeight || 48;
+            clockSize = Math.min(availW, availH - realDateH - 12);
+        }
+
+        clockSize = Math.max(70, Math.floor(clockSize));
+        logicalSize = clockSize;
+        var dpr = window.devicePixelRatio || 1;
+        canvas.style.width = clockSize + "px";
+        canvas.style.height = clockSize + "px";
+        canvas.width = Math.round(clockSize * dpr);
+        canvas.height = Math.round(clockSize * dpr);
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        x = clockSize / 2; y = clockSize / 2; r = (150 * clockSize) / 350;
+        fs = Math.max(8, Math.round(baseFs * (clockSize / 350)));
+        drawClock();
+    }
+    function drawClock() {
+        var now = new Date(), radius = r, startAngle = 1.5 * Math.PI, c = "black";
+        var monthDays = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), w;
+        var volSecChoice = (localStorage.getItem("volantSeconds") === "true");
+        var volMinChoice = (localStorage.getItem("volantMinutes") === "true");
+        var volHorChoice = (localStorage.getItem("volantHours") === "true");
+        var scaleRatio = logicalSize / 350;
+        var strokeW = Math.max(4, 26 * scaleRatio), ringStep = Math.max(3.8, 25 * scaleRatio);
+
+        context.clearRect(0, 0, logicalSize, logicalSize);
+        if (dateUnderClock == false) clearDateDiv();
+
+        for (var z = 0; z < 6; z++) {
+            switch (z) {
+                case 0: w = (((now.getHours() % 12) + (now.getMinutes() / 60) + (now.getSeconds() / 3600)) * 2 / 12) + 1.5; c = getCol(2); break;
+                case 1: w = (now.getMinutes() * 2 / 60) + 1.5; c = getCol(1); break;
+                case 2: w = (now.getSeconds() * 2 / 60) + 1.5; c = getCol(0); break;
+                case 3: w = (now.getDay() * 2 / 7) + 1.5; if (monday == true && now.getDay() == 0) w = 3.5; if (monday == false) w = ((now.getDay() + 1) * 2 / 7) + 1.5; c = getCol(3); break;
+                case 4: w = (now.getDate() * 2 / monthDays) + 1.5; c = getCol(4); break;
+                case 5: w = ((now.getMonth() + 1) * 2 / 12) + 1.5; c = getCol(5); break;
+            }
+            if (radius > 2) {
+                context.beginPath(); context.arc(x, y, radius, startAngle, w * Math.PI, false);
+                context.lineWidth = strokeW; context.strokeStyle = c; context.stroke();
+            }
+            radius -= ringStep;
+        }
+
+        if (dateInClock == true) {
+            drawTextAlongArc(context, monthNames[now.getMonth()], x, y, (r - 130 * scaleRatio), (monthNames[now.getMonth()].length / 2.5));
+            drawTextAlongArc(context, now.getDate().toString(), x, y, (r - 107 * scaleRatio), 0.5);
+            drawTextAlongArc(context, dayNames[now.getDay()], x, y, (r - 81 * scaleRatio), (dayNames[now.getDay()].length / 5.5));
+            if (volHorChoice) {
+                var horAngleRad = ((((now.getHours() % 12) + (now.getMinutes() / 60)) * 30) - 90) * Math.PI / 180;
+                drawFlyingText(checkTime(now.getHours()).toString(), x + r * Math.cos(horAngleRad) * 1.02, y + r * Math.sin(horAngleRad) * 1.03, fs);
+            } else drawTextAlongArc(context, checkTime(now.getHours()).toString(), x, y, r, 0.2);
+
+            if (volMinChoice) {
+                var minAngleRad = ((now.getMinutes() * 6) - 90) * Math.PI / 180;
+                drawFlyingText(checkTime(now.getMinutes()).toString(), x + (r - 32 * scaleRatio) * Math.cos(minAngleRad) * 1.02, y + (r - 32 * scaleRatio) * Math.sin(minAngleRad) * 1.03, fs);
+            } else drawTextAlongArc(context, checkTime(now.getMinutes()).toString(), x, y, (r - 32 * scaleRatio), 0.2);
+
+            if (volSecChoice) {
+                var secAngleRad = ((now.getSeconds() * 6) - 90) * Math.PI / 180;
+                drawFlyingText(checkTime(now.getSeconds()).toString(), x + (r - 57 * scaleRatio) * Math.cos(secAngleRad) * 1.02, y + (r - 57 * scaleRatio) * Math.sin(secAngleRad) * 1.03, fs);
+            } else drawTextAlongArc(context, checkTime(now.getSeconds()).toString(), x, y, (r - 57 * scaleRatio), 0.17);
+
+            drawFlyingText(now.getFullYear().toString(), x, y, Math.max(7, Math.round(fs / 1.2)));
+        }
+
+        if (dateUnderClock == true) {
+            document.getElementById("month").style.color = getCol(5).substring(0, 7);
+            document.getElementById("month").innerHTML = monthNames[now.getMonth()] + " " + now.getFullYear() + ", ";
+            document.getElementById("dayNumber").style.color = getCol(4).substring(0, 7);
+            document.getElementById("dayNumber").innerHTML = now.getDate() + ((lang == "fr") ? "&nbsp;" : ", ");
+            document.getElementById("dayName").style.color = getCol(3).substring(0, 7);
+            document.getElementById("dayName").innerHTML = dayNames[now.getDay()] + ((lang == "fr") ? "&nbsp;" : "");
+            document.getElementById("hours").style.color = getCol(2).substring(0, 7);
+            document.getElementById("hours").innerHTML = checkTime(now.getHours()) + ":";
+            document.getElementById("minutes").style.color = getCol(1).substring(0, 7);
+            document.getElementById("minutes").innerHTML = checkTime(now.getMinutes()) + ":";
+            document.getElementById("seconds").style.color = getCol(0).substring(0, 7);
+            document.getElementById("seconds").innerHTML = checkTime(now.getSeconds());
+        }
+    }
+    function drawFlyingText(txt, px, py, sizePx) {
+        context.save(); context.font = "bold " + sizePx + "px Arial"; context.fillStyle = fontColor;
+        context.textAlign = "center"; context.textBaseline = "middle"; context.fillText(txt, px, py); context.restore();
+    }
+    function setTime() { drawClock(); if (timerHandle) clearTimeout(timerHandle); timerHandle = setTimeout(setTime, 1000); }
+    function drawTextAlongArc(context, str, centerX, centerY, radius, angle) {
+        if (radius <= 4) return;
+        var len = str.length; context.save(); context.translate(centerX, centerY); context.rotate(-angle / 2); context.rotate(-(angle / len) / 2);
+        for (var n = 0; n < len; n++) {
+            context.rotate(angle / len); context.save(); context.translate(0, -radius);
+            context.fillStyle = fontColor; context.strokeStyle = fontBorderColor; context.lineWidth = 1; context.font = "bold " + fs + "px Arial";
+            context.fillText(str.charAt(n), 0, 0); context.strokeText(str.charAt(n), 0, 0); context.restore();
+        }
+        context.restore();
+    }
+    function translate() {
+        if (lang == "eu") { monthNames = ["Urtarrila", "Otsaila", "Martxoa", "Apirila", "Maiatza", "Ekaina", "Uztaila", "Abuztua", "Iraila", "Urria", "Azaroa", "Abendua"]; dayNames = ["Igandea", "Astelehena", "Asteartea", "Asteazkena", "Osteguna", "Ostirala", "Larunbata"]; document.title = "Erloju polarra"; document.getElementById("title").innerHTML = "Erloju polarra"; document.getElementById("settings").innerHTML = "Ezarpenak"; document.getElementById("about").innerHTML = "Honi buruz"; }
+        if (lang == "es") { monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]; dayNames = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]; document.title = "Reloj polar"; document.getElementById("title").innerHTML = "Reloj polar"; document.getElementById("settings").innerHTML = "Configuración"; document.getElementById("about").innerHTML = "Acerca de"; }
+        if (lang == "fr") { monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]; dayNames = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"]; document.title = "Horloge polaire"; document.getElementById("title").innerHTML = "Horloge polaire"; document.getElementById("settings").innerHTML = "Paramètres"; document.getElementById("about").innerHTML = "À propos de"; }
+        if (lang == "en") { monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]; document.title = "Polar Clock"; document.getElementById("title").innerHTML = "Polar Clock"; document.getElementById("settings").innerHTML = "Settings"; document.getElementById("about").innerHTML = "About"; }
+        if (lang == "de") { monthNames = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]; dayNames = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]; document.title = "Polar Uhr"; document.getElementById("title").innerHTML = "Polar Uhr"; document.getElementById("settings").innerHTML = "Einstellungen"; document.getElementById("about").innerHTML = "Über"; }
+    }
+    function loadColors() {
+        if (localStorage.getItem("colors") != null) colors = JSON.parse(localStorage.getItem("colors"));
+        if (localStorage.getItem("bgcolor") != null) { bgcolor = localStorage.getItem("bgcolor"); document.body.style.background = bgcolor; }
+        fontColor = localStorage.getItem("fontColor") || "#ffffff"; fontBorderColor = localStorage.getItem("fontBorderColor") || "#000000";
+        titleBarColor = localStorage.getItem("titleBarColor") || "#2ecc71"; titleColor = localStorage.getItem("titleColor") || "#ffffff";
+        document.getElementById("titleBar").style.background = titleBarColor; document.getElementById("titleBar").style.color = titleColor;
+        document.getElementById("displayMenuSvg").innerHTML = "<circle cx='10' cy='2' r='2' fill='" + titleColor + "'/><circle cx='10' cy='10' r='2' fill='" + titleColor + "'/><circle cx='10' cy='18' r='2' fill='" + titleColor + "'/>";
+        hideTitle = (localStorage.getItem("hideTitle") === "true");
+        document.getElementById("titleBar").style.display = hideTitle ? "none" : "flex";
+    }
+    function loadFirstDay() { monday = (localStorage.getItem("firstDayMonday") != null) ? (localStorage.getItem("firstDayMonday") === "true") : true; }
+    function loadDatePosition() {
+        if (localStorage.getItem("dateInClock") != null && localStorage.getItem("dateUnderClock") != null) {
+            dateInClock = (localStorage.getItem("dateInClock") === "true"); dateUnderClock = (localStorage.getItem("dateUnderClock") === "true");
+        } else { dateInClock = false; dateUnderClock = true; }
+    }
+    function clearDateDiv() { ["month", "dayNumber", "dayName", "hours", "minutes", "seconds"].forEach(function (id) { document.getElementById(id).innerHTML = ""; }); }
+    function checkTime(t) { return (t < 10) ? ("0" + t) : t; }
+    function displayMenu() { var m = document.getElementById("menu"); m.style.display = (m.style.display == "none") ? "block" : "none"; }
+    document.onclick = function (e) {
+        var m = document.getElementById("menu");
+        if (!hideTitle) {
+            if (e.target.closest && e.target.closest("#displayMenu")) { m.style.top = "38px"; displayMenu(); }
+            else if (e.target.id != "about" && e.target.id != "settings") m.style.display = "none";
+        } else if (e.target.id != "about" && e.target.id != "settings") { m.style.top = "8px"; displayMenu(); }
+    };
+    function loadLang() { lang = localStorage.getItem("lang") || navigator.language.substring(0, 2); }
+    function loadFontSize() { baseFs = parseFloat(localStorage.getItem("fs")) || 20; fs = baseFs; }
+    function createTextDate() {
+        var sep = document.getElementById("sep"), date = document.getElementById("date");
+        var sm = document.createElement("span"); sm.id = "month";
+        var sd = document.createElement("span"); sd.id = "dayNumber";
+        var sn = document.createElement("span"); sn.id = "dayName";
+        if (lang == "fr") { date.insertBefore(sm, sep); date.insertBefore(sd, sm); date.insertBefore(sn, sd); }
+        else { date.insertBefore(sn, sep); date.insertBefore(sd, sn); date.insertBefore(sm, sd); }
+    }
+    window.addEventListener("resize", updateLayout);
+    if (window.ResizeObserver) new ResizeObserver(updateLayout).observe(document.documentElement);
+    function start() { loadLang(); createTextDate(); translate(); loadColors(); loadFirstDay(); loadDatePosition(); loadFontSize(); updateLayout(); setTime(); }
+</script>
+</body>
+</html>
