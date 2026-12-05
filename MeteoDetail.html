@@ -193,8 +193,10 @@
             buildHourlyFromJson(value);
         }
     }
+    var detailLoaded = false;
 
     function initDetail() {
+        detailLoaded = false;
         cfgDayIdx = (window.AndroidBridge && window.AndroidBridge.getSelectedWeatherDay) ? window.AndroidBridge.getSelectedWeatherDay() : 0;
         cfgAnim = getSaf("Weather_AnimatedDetail.txt", "1") === "1";
         var units = getSaf("OMWeather_Units.txt", "metric");
@@ -205,12 +207,29 @@
 
         if (window.AndroidBridge && window.AndroidBridge.getDataAsync) {
             window.AndroidBridge.getDataAsync("OMWeather_DayAllForecast.txt", "");
+            setTimeout(function() {
+                if (!detailLoaded) {
+                    var syncRaw = getSaf("OMWeather_DayAllForecast.txt", "");
+                    if (syncRaw) buildHourlyFromJson(syncRaw);
+                }
+            }, 350);
         } else {
             setTimeout(function() {
                 buildHourlyFromJson(getSaf("OMWeather_DayAllForecast.txt", ""));
             }, 40);
         }
     }
+
+    var origBuild = buildHourlyFromJson;
+    buildHourlyFromJson = function(allRaw) {
+        if (allRaw) detailLoaded = true;
+        origBuild(allRaw);
+    };
+
+    document.addEventListener("visibilitychange", function() {
+        if (!document.hidden) initDetail();
+    });
+    window.addEventListener("focus", initDetail);
 
     setTimeout(initDetail, 20);
 </script>
