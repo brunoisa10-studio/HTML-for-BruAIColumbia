@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Polar Date & Time</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex; align-items: center; justify-content: center;
+            background: transparent;
+            user-select: none;
+        }
+           #dateBox {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            padding: 4px 16px;
+            line-height: 1.25;
+            font-weight: 600;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+        }
+
+        #dateBox.landscape {
+            flex-direction: row;
+            gap: 14px;
+        }
+        .line {
+            white-space: nowrap;
+        }
+        span.time {
+            margin-left: -1px;
+        }
+    </style>
+</head>
+<body onload="start()">
+<div id="dateBox">
+    <div id="dateLine" class="line"></div>
+    <div id="timeLine" class="line">
+        <span id="hours"></span><span id="minutes" class="time"></span><span id="seconds" class="time"></span>
+    </div>
+</div>
+
+<script>
+    var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var colors = ["#2ecc71", "#3498db", "#9b59b6", "#95a5a6", "#e67e22", "#e74c3c"];
+    var lang = "fr";
+    var timerHandle = null;
+
+    function getCol(idx) {
+        var c = (colors && colors.length > idx) ? colors[idx] : "#ffffff";
+        return c.substring(0, 7);
+    }
+
+    function checkTime(t) { return (t < 10) ? ("0" + t) : t; }
+
+    function loadPrefs() {
+        if (localStorage.getItem("colors") != null) {
+            try { colors = JSON.parse(localStorage.getItem("colors")); } catch (e) {}
+        }
+        if (localStorage.getItem("bgcolor") != null) {
+            document.body.style.background = localStorage.getItem("bgcolor");
+        }
+        lang = localStorage.getItem("lang") || navigator.language.substring(0, 2);
+        if (lang == "eu") { monthNames = ["Urtarrila", "Otsaila", "Martxoa", "Apirila", "Maiatza", "Ekaina", "Uztaila", "Abuztua", "Iraila", "Urria", "Azaroa", "Abendua"]; dayNames = ["Igandea", "Astelehena", "Asteartea", "Asteazkena", "Osteguna", "Ostirala", "Larunbata"]; }
+        if (lang == "es") { monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]; dayNames = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]; }
+        if (lang == "fr") { monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]; dayNames = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"]; }
+        if (lang == "en") { monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]; }
+        if (lang == "de") { monthNames = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]; dayNames = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]; }
+    }
+
+    function updateLayout() {
+        var box = document.getElementById("dateBox");
+        var w = window.innerWidth || 260;
+        var h = window.innerHeight || 80;
+        var isLand = (w > h * 2.4) && (w >= 260);
+        box.classList.toggle("landscape", isLand);
+
+        var fs = isLand
+            ? Math.min(h * 0.56, w * 0.043)
+            : Math.min(h * 0.34, w * 0.065);
+        box.style.fontSize = Math.max(11, Math.floor(fs)) + "px";
+    }
+
+
+    function render() {
+        var now = new Date();
+        var dLine = document.getElementById("dateLine");
+        var sep = (lang == "fr") ? "&nbsp;" : ", ";
+
+        var dayHtml = '<span style="color:' + getCol(3) + '">' + dayNames[now.getDay()] + sep + '</span>';
+        var numHtml = '<span style="color:' + getCol(4) + '">' + now.getDate() + sep + '</span>';
+        var monHtml = '<span style="color:' + getCol(5) + '">' + monthNames[now.getMonth()] + ' ' + now.getFullYear() + '</span>';
+
+        dLine.innerHTML = (lang == "fr") ? (dayHtml + numHtml + monHtml) : (monHtml + ', ' + numHtml + dayHtml);
+
+        var hEl = document.getElementById("hours");
+        var mEl = document.getElementById("minutes");
+        var sEl = document.getElementById("seconds");
+
+        hEl.style.color = getCol(2);
+        hEl.textContent = checkTime(now.getHours()) + ":";
+        mEl.style.color = getCol(1);
+        mEl.textContent = checkTime(now.getMinutes()) + ":";
+        sEl.style.color = getCol(0);
+        sEl.textContent = checkTime(now.getSeconds());
+    }
+
+    function tick() {
+        render();
+        if (timerHandle) clearTimeout(timerHandle);
+        timerHandle = setTimeout(tick, 1000);
+    }
+
+    window.addEventListener("resize", updateLayout);
+    window.addEventListener("storage", function () { loadPrefs(); render(); });
+    if (window.ResizeObserver) new ResizeObserver(updateLayout).observe(document.body);
+
+    function start() {
+        loadPrefs();
+        updateLayout();
+        tick();
+    }
+</script>
+ </body> 
+</html>
