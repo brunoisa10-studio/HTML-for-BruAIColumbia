@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Horloge Analogique OneUI</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas#clock {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<canvas id="clock"></canvas>
+
+<script>
+  const canvas = document.getElementById('clock');
+  const ctx = canvas.getContext('2d');
+  let size = 240;
+
+  function resize() {
+    const w = window.innerWidth || 240;
+    const h = window.innerHeight || 240;
+    size = Math.max(80, Math.floor(Math.min(w, h) - 6));
+    const dpr = window.devicePixelRatio || 1;
+    canvas.style.width = size + 'px';
+    canvas.style.height = size + 'px';
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw() {
+    const now = new Date();
+    const cx = size / 2;
+    const cy = size / 2;
+    const radius = size / 2 - 2;
+
+    ctx.clearRect(0, 0, size, size);
+
+    // 1. Fond circulaire sombre semi-transparent (façon OneUI)
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+    ctx.fill();
+
+    // 2. 60 graduations (12 heures plus marquées, 48 minutes fines)
+    for (let i = 0; i < 60; i++) {
+      const angle = (i * 6 - 90) * Math.PI / 180;
+      const isHour = (i % 5 === 0);
+      const outerR = radius * 0.93;
+      const innerR = radius * (isHour ? 0.83 : 0.875);
+
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(angle) * innerR, cy + Math.sin(angle) * innerR);
+      ctx.lineTo(cx + Math.cos(angle) * outerR, cy + Math.sin(angle) * outerR);
+      ctx.strokeStyle = isHour ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = Math.max(1, size * (isHour ? 0.011 : 0.0065));
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+  
+
+    // Calcul des angles fluides
+    const sec = now.getSeconds() + now.getMilliseconds() / 1000;
+    const min = now.getMinutes() + sec / 60;
+    const hr = (now.getHours() % 12) + min / 60;
+
+    const hrAngle = (hr * 30 - 90) * Math.PI / 180;
+    const minAngle = (min * 6 - 90) * Math.PI / 180;
+    const secAngle = (sec * 6 - 90) * Math.PI / 180;
+
+    // 4. Aiguille des heures (blanche, épaisse, arrondie)
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx - Math.cos(hrAngle) * (radius * 0.08), cy - Math.sin(hrAngle) * (radius * 0.08));
+    ctx.lineTo(cx + Math.cos(hrAngle) * (radius * 0.50), cy + Math.sin(hrAngle) * (radius * 0.50));
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = Math.max(2.5, size * 0.026);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    // 5. Aiguille des minutes (blanche, longue, arrondie)
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx - Math.cos(minAngle) * (radius * 0.10), cy - Math.sin(minAngle) * (radius * 0.10));
+    ctx.lineTo(cx + Math.cos(minAngle) * (radius * 0.76), cy + Math.sin(minAngle) * (radius * 0.76));
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = Math.max(2, size * 0.018);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    // 6. Trotteuse blanche fluide continue + contrepoids
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx - Math.cos(secAngle) * (radius * 0.18), cy - Math.sin(secAngle) * (radius * 0.18));
+    ctx.lineTo(cx + Math.cos(secAngle) * (radius * 0.85), cy + Math.sin(secAngle) * (radius * 0.85));
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.lineWidth = Math.max(1.2, size * 0.0085);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    // 7. Point central blanc
+    ctx.beginPath();
+    ctx.arc(cx, cy, Math.max(2.5, size * 0.022), 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(document.body);
+  resize();
+  requestAnimationFrame(draw);
+</script>
+</body>
+</html>
