@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Horloge Digitale LED</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body {
+    width: 100%; height: 100%;
+    background: transparent;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #clockCard {
+    width: 100%; height: 100%;
+    background: rgba(8, 10, 14, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 6px 10px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #digitsRow {
+    display: flex; align-items: center; justify-content: center;
+    gap: 5px;
+    height: 88%;
+  }
+  .digit-window {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+  }
+  .digit-strip {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex; flex-direction: column;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .digit-slot {
+    width: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .colon-box {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 100%;
+  }
+  .colon-dot {
+    background: #FFFFFF;
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
+    animation: pulseColon 1s infinite alternate;
+  }
+  @keyframes pulseColon {
+    0% { opacity: 1; }
+    100% { opacity: 0.35; }
+  }
+  .sec-group {
+    display: flex; align-items: center;
+    height: 100%;
+    gap: 5px;
+  }
+</style>
+</head>
+<body>
+<div id="clockCard">
+  <div id="digitsRow">
+    <div class="digit-window" id="win-h1"><div class="digit-strip" id="strip-h1"></div></div>
+    <div class="digit-window" id="win-h2"><div class="digit-strip" id="strip-h2"></div></div>
+    <div class="colon-box" id="col1"><div class="colon-dot"></div><div class="colon-dot"></div></div>
+    <div class="digit-window" id="win-m1"><div class="digit-strip" id="strip-m1"></div></div>
+    <div class="digit-window" id="win-m2"><div class="digit-strip" id="strip-m2"></div></div>
+    <div class="sec-group" id="secGroup">
+      <div class="colon-box" id="col2"><div class="colon-dot"></div><div class="colon-dot"></div></div>
+      <div class="digit-window" id="win-s1"><div class="digit-strip" id="strip-s1"></div></div>
+      <div class="digit-window" id="win-s2"><div class="digit-strip" id="strip-s2"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+   const SEG_MAP = {
+    0: '1111110', 1: '0110000', 2: '1101101',
+    3: '1111001', 4: '0110011', 5: '1011011',
+    6: '1011111', 7: '1110000', 8: '1111111', 9: '1111011'
+  };
+  const SEGS = [
+    'M 12,5 L 44,5 L 39,11 L 17,11 Z',
+    'M 46,7 L 46,45 L 40,41 L 40,13 Z',
+    'M 46,51 L 46,89 L 40,83 L 40,55 Z',
+    'M 12,91 L 44,91 L 39,85 L 17,85 Z',
+    'M 10,51 L 10,89 L 16,83 L 16,55 Z',
+    'M 10,7 L 10,45 L 16,41 L 16,13 Z',
+    'M 12,48 L 17,44 L 39,44 L 44,48 L 39,52 L 17,52 Z'
+  ];
+
+  function createDigitSvg(num) {
+    const active = SEG_MAP[num] || SEG_MAP[0];
+    let paths = '';
+    for (let i = 0; i < 7; i++) {
+      const on = active.charAt(i) === '1';
+      const fill = on ? '#FFFFFF' : 'rgba(255,255,255,0.06)';
+      const glow = on ? ' filter="drop-shadow(0 0 3px rgba(255,255,255,0.55))"' : '';
+      paths += '<path d="' + SEGS[i] + '" fill="' + fill + '"' + glow + '/>';
+    }
+    return '<svg viewBox="0 0 56 96" style="width:100%;height:100%;display:block;">' + paths + '</svg>';
+  }
+
+  const STRIP_IDS = ['h1', 'h2', 'm1', 'm2', 's1', 's2'];
+  const currentVals = { h1: -1, h2: -1, m1: -1, m2: -1, s1: -1, s2: -1 };
+  let digitH = 60;
+
+  STRIP_IDS.forEach(function(id) {
+    const strip = document.getElementById('strip-' + id);
+    let html = '';
+    for (let n = 0; n <= 10; n++) {
+      html += '<div class="digit-slot">' + createDigitSvg(n % 10) + '</div>';
+    }
+    strip.innerHTML = html;
+  });
+
+  function setStripDigit(id, newVal) {
+    const strip = document.getElementById('strip-' + id);
+    const oldVal = currentVals[id];
+    if (oldVal === newVal) return;
+
+    if (oldVal !== -1 && newVal === 0 && (oldVal === 9 || oldVal === 5 || oldVal === 2)) {
+      const targetSlot = oldVal + 1;
+      strip.children[targetSlot].innerHTML = createDigitSvg(0);
+      strip.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
+      strip.style.transform = 'translateY(-' + (targetSlot * digitH) + 'px)';
+      setTimeout(function() {
+        strip.style.transition = 'none';
+        strip.style.transform = 'translateY(0px)';
+        strip.children[targetSlot].innerHTML = createDigitSvg(targetSlot % 10);
+      }, 380);
+    } else {
+      strip.style.transition = oldVal === -1 ? 'none' : 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
+      strip.style.transform = 'translateY(-' + (newVal * digitH) + 'px)';
+    }
+    currentVals[id] = newVal;
+  }
+
+  function resize() {
+    const w = window.innerWidth || 260;
+    const h = window.innerHeight || 100;
+    const showSeconds = (w >= h * 2.2) && (w >= 210);
+
+    document.getElementById('secGroup').style.display = showSeconds ? 'flex' : 'none';
+
+    const availH = Math.max(28, h - 14);
+    const colsCount = showSeconds ? 6.8 : 4.5;
+    const availW = Math.max(80, w - 22);
+    const maxWPerDigit = availW / colsCount;
+
+    digitH = Math.floor(Math.min(availH, maxWPerDigit * 1.72));
+    const digitW = Math.floor(digitH * 0.58);
+
+    STRIP_IDS.forEach(function(id) {
+      const win = document.getElementById('win-' + id);
+      const strip = document.getElementById('strip-' + id);
+      win.style.width = digitW + 'px';
+      win.style.height = digitH + 'px';
+      for (let i = 0; i < strip.children.length; i++) {
+        strip.children[i].style.height = digitH + 'px';
+      }
+      if (currentVals[id] >= 0) {
+        strip.style.transition = 'none';
+        strip.style.transform = 'translateY(-' + (currentVals[id] * digitH) + 'px)';
+      }
+    });
+
+    const dotSize = Math.max(3, Math.round(digitH * 0.09));
+    document.querySelectorAll('.colon-box').forEach(function(box) {
+      box.style.width = Math.max(8, Math.round(digitW * 0.32)) + 'px';
+      box.style.gap = Math.round(digitH * 0.22) + 'px';
+    });
+    document.querySelectorAll('.colon-dot').forEach(function(dot) {
+      dot.style.width = dotSize + 'px';
+      dot.style.height = dotSize + 'px';
+    });
+  }
+
+  function tick() {
+    const now = new Date();
+    const h = now.getHours();
+    const m = now.getMinutes();
+    const s = now.getSeconds();
+
+    setStripDigit('h1', Math.floor(h / 10));
+    setStripDigit('h2', h % 10);
+    setStripDigit('m1', Math.floor(m / 10));
+    setStripDigit('m2', m % 10);
+    setStripDigit('s1', Math.floor(s / 10));
+    setStripDigit('s2', s % 10);
+  }
+
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(document.body);
+  resize();
+  tick();
+  setInterval(tick, 250);
+
+ </script>
+ </body>
+ </html>
